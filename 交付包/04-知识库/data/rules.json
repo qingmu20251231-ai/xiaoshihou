@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "name": "喂养规则（决策层规则的唯一事实源）",
+    "version": "v0.1.0",
+    "rule": "规则引擎只允许消费本文件；status=ready 的规则进入运行时，review_required 的在 L3 复核前不进入运行时，excluded 的一律拒绝"
+  },
+  "rules": [
+    {
+      "id": "iron_first",
+      "cn": "满6月龄(出生180天)起添加辅食，从富含铁的泥糊状食物开始（肉泥/肝泥/强化铁米粉）",
+      "params": {
+        "start_age_months": 6,
+        "first_foods": [
+          "肉泥",
+          "肝泥",
+          "强化铁米粉"
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide",
+        "cnsoc-official",
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "one_new_food_2to3_days",
+      "cn": "每次只引入一种新食物，适应2-3天、无不良反应后再引入下一种",
+      "params": {
+        "adaptation_days_min": 2,
+        "adaptation_days_max": 3
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide",
+        "ws-t-678-2020",
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "no_salt_sugar_under_1y",
+      "cn": "1岁以内辅食不额外添加盐、糖及调味品；1岁后保持清淡",
+      "params": {
+        "banned_until_month": 12
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide"
+      ]
+    },
+    {
+      "id": "responsive_feeding",
+      "cn": "回应式喂养：家长决定吃什么/何时/在哪，允许婴幼儿自主决定吃多少，鼓励但不强迫",
+      "params": {},
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide",
+        "ws-t-678-2020",
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "no_whole_nuts_jelly",
+      "cn": "避免整粒坚果、果冻等高风险食物；大块食物切碎煮软；进食时成人看护",
+      "params": {
+        "avoid": [
+          "整粒坚果",
+          "果冻"
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide"
+      ]
+    },
+    {
+      "id": "measure_growth_every_3_months",
+      "cn": "7-24月龄通常每3个月测量一次身长、体重、头围，用生长曲线动态观察",
+      "params": {
+        "interval_months": 3
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide"
+      ],
+      "version_note": "0-6月龄：2022版为每月测量；旧版(2016)为每半月。版本差异已在验真报告中记录。"
+    },
+    {
+      "id": "vitamin_d_400iu",
+      "cn": "出生后每日补充维生素D 10µg(400 IU)；母乳喂养无需额外补钙",
+      "params": {
+        "daily_iu": 400,
+        "applies": "0-6月龄(后续月龄建议以指南原文为准)"
+      },
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide"
+      ]
+    },
+    {
+      "id": "peanut_early_intro",
+      "cn": "花生早期引入（而非回避）降低花生过敏风险",
+      "params": {
+        "evidence": "LEAP: SPT阴性队列60月龄过敏率 回避13.7% vs 摄入1.9% (P<0.001)；SPT阳性队列 35.3% vs 10.6% (P=0.004)",
+        "maintenance_dose": "EAT: 每周≥2g 花生蛋白与更低过敏率相关"
+      },
+      "status": "ready",
+      "citations": [
+        "leap-nejm2015",
+        "eat-nejm2016"
+      ]
+    },
+    {
+      "id": "peanut_intro_triage_protocol",
+      "cn": "按风险分层引入花生（重度湿疹和/或蛋过敏→先评估再引入）",
+      "params": null,
+      "status": "review_required",
+      "citations": [
+        "niaid-2017-addendum"
+      ],
+      "note": "三条分级指引的落地文案必须基于官方PDF原文，人工下载复核后才可转 ready"
+    },
+    {
+      "id": "egg_intro_eczema_protocol",
+      "cn": "湿疹婴儿两步法引入鸡蛋（控制湿疹前提下）",
+      "params": {
+        "petit_dose": "6-9月龄 50mg/日 加热蛋粉；9-12月龄 250mg/日"
+      },
+      "status": "review_required",
+      "citations": [
+        "petit-lancet2017"
+      ],
+      "note": "PETIT 证据 ready，但把剂量方案直接做成家长指引前需 L3 复核"
+    },
+    {
+      "id": "allergen_timing_meta",
+      "cn": "致敏食物引入时机的系统评价效应量",
+      "params": {
+        "egg": "3-6月龄引入 RR≈0.60（媒体转述）",
+        "peanut": "早期引入 RR≈0.31（媒体转述）"
+      },
+      "status": "review_required",
+      "citations": [
+        "jamaped-2023-meta"
+      ],
+      "note": "RR 精确值必须打开 JAMA Pediatr 2023;177:489-497 原文核对后方可入库"
+    },
+    {
+      "id": "honey_ban_under_1y",
+      "cn": "1岁内禁蜂蜜（婴儿肉毒杆菌风险）",
+      "params": {
+        "ban_under_months": 12
+      },
+      "status": "ready",
+      "citations": [
+        "aap-honey-2018"
+      ],
+      "note": "共识明确但本轮未抓到条款原文与出处；补齐前该规则不进入运行时，应用端不得显示蜂蜜相关的任何结论"
+    },
+    {
+      "id": "cow_milk_main_drink_under_1y",
+      "cn": "1岁内不以鲜牛奶为主饮",
+      "params": null,
+      "status": "review_required",
+      "citations": [],
+      "note": "条款原文待定位（中国指南/WHO 2023 应含）；定位并复核后转 ready"
+    },
+    {
+      "id": "g6pd_fava_ban",
+      "cn": "G6PD缺乏者终生禁食新鲜蚕豆及蚕豆制品（代谢性溶血风险，非IgE过敏）",
+      "params": null,
+      "status": "review_required",
+      "citations": [
+        "g6pd-consensus"
+      ],
+      "note": "专家共识准确出处待定位；应用内触发条件=用户档案勾选G6PD后生效"
+    },
+    {
+      "id": "mercury_large_predatory_fish",
+      "cn": "大型掠食鱼汞限制",
+      "params": {
+        "avoid": [
+          "鲨鱼",
+          "剑鱼",
+          "旗鱼",
+          "大眼金枪鱼",
+          "方头鱼",
+          "银鳕鱼(南极犬牙鱼/裸盖鱼)"
+        ],
+        "note": "甲基汞沿食物链富集；婴幼儿与孕哺期尽量避免；不吃生鱼或未煮熟的鱼"
+      },
+      "status": "ready",
+      "citations": [
+        "cfsa-mercury-2026",
+        "fda-epa-fish-mercury"
+      ],
+      "note": "FDA/EPA 建议原文待人工获取"
+    },
+    {
+      "id": "wst678_texture_progression",
+      "cn": "辅食性状与质地由稀到稠、由细到粗：从肉泥/菜泥等泥糊状开始，逐步过渡到肉末、碎菜等半固体或固体",
+      "params": {
+        "sequence": [
+          "泥糊状",
+          "半固体(肉末/碎菜)",
+          "固体"
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "ws-t-678-2020"
+      ]
+    },
+    {
+      "id": "wst678_family_mealtime",
+      "cn": "婴幼儿进餐时间应逐渐与家人一日三餐时间一致；继续母乳喂养，建议母乳喂养到2岁及以上",
+      "params": {
+        "breastfeeding_until": "2y+"
+      },
+      "status": "ready",
+      "citations": [
+        "ws-t-678-2020"
+      ]
+    },
+    {
+      "id": "nhc_assess_9_visits",
+      "cn": "0~3岁共9次营养喂养评估：满1、3、6、8、12、18、24、30、36月龄各一次",
+      "params": {
+        "months": [
+          1,
+          3,
+          6,
+          8,
+          12,
+          18,
+          24,
+          30,
+          36
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "nhc_complementary_frequency",
+      "cn": "辅食频次：6~8月龄每日1~2次；9~12月龄每日2~3次；1~2岁每日3餐+2次加餐（辅食单独制作）",
+      "params": {
+        "freq_6_8": "1-2",
+        "freq_9_12": "2-3",
+        "meals_12_24": "3+2"
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "nhc_diversity_4_categories",
+      "cn": "每日辅食种类不少于4类（谷薯/豆类坚果/动物性/蛋/深色蔬果/浅色蔬果/奶制品 七类中），且至少含1种富铁动物性食物、1种蔬菜、1种谷薯类",
+      "params": {
+        "min_categories": 4,
+        "must_include": [
+          "富铁动物性",
+          "蔬菜",
+          "谷薯"
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024",
+        "ws-t-678-2020"
+      ]
+    },
+    {
+      "id": "nhc_iron_animal_daily",
+      "cn": "每日辅食必须含富铁动物性食物（鱼禽肉及内脏）；仅靠蛋黄补铁不足（蛋黄铁含量相对肉类较低）",
+      "params": {
+        "daily_iron_animal": true
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "nhc_milk_volume_by_age",
+      "cn": "奶量：6月龄800~1000ml(5~6次)；8月龄700~800ml(4~5次)；12月龄600~700ml(2~3次)；18/24月龄400~600ml(2~3次)",
+      "params": {
+        "ml_6": "800-1000",
+        "ml_8": "700-800",
+        "ml_12": "600-700",
+        "ml_18_24": "400-600"
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "nhc_hb_threshold",
+      "cn": "血红蛋白Hb≥110g/L为正常；<110g/L为贫血（轻90~109/中60~89/重<60）；满6或8月龄、满18月龄、满30月龄各检测一次",
+      "params": {
+        "normal_hb_g_l": 110,
+        "test_months": [
+          6,
+          8,
+          18,
+          30
+        ]
+      },
+      "status": "ready",
+      "citations": [
+        "nhc-feeding-assessment-2024"
+      ]
+    },
+    {
+      "id": "finger_food_from_8m",
+      "cn": "8月龄起可引入手指食物（蒸蔬菜条/水果条等），蒸至筷子一夹就软、长度比拳头长一点，进食坐直有人看护",
+      "params": {
+        "from_month": 8
+      },
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11",
+        "us-choking-aap-cdc"
+      ]
+    }
+  ]
+}
