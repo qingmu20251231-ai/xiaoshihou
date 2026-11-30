@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "name": "婴幼儿谷类辅助食品与辅食营养补充品国标",
+    "version": "v0.1.0",
+    "note": "指标口径来自市场监管总局抽检通报（官方）；现行有效版本需以 openstd.samr.gov.cn 确认（已见 GB 10769-2025 文本流传）"
+  },
+  "gb10769": {
+    "code": "GB 10769",
+    "name": "食品安全国家标准 婴幼儿谷类辅助食品",
+    "inspection_items_note": "检测项目含硝酸盐(以NaNO3计)、亚硝酸盐、铅、无机砷 → 国标即硝酸盐/重金属限制的一手来源",
+    "zinc_min_mg_100kj": 0.17,
+    "zinc_max_mg_100kj": 0.46,
+    "sodium_max_mg_100kj": 24.0,
+    "iron_added_mg_100g_note": "铁(添加铁的产品)约4-6mg/100g —— 单来源转述，status=draft，L3复核后转正",
+    "status": "review_required",
+    "citations": ["gb10769-2010"]
+  },
+  "gb22570": {
+    "code": "GB 22570",
+    "name": "食品安全国家标准 辅食营养补充品",
+    "status": "excluded",
+    "citations": ["gb22570"],
+    "note": "未获取，禁止入库"
+  }
+}
