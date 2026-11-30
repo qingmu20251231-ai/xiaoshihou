@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta name="theme-color" content="#efefe3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>小食逅</title>
+<meta name="description" content="6~24月龄婴幼儿辅食决策与记录工具：按月龄、应季、过敏史与已食记录给出可溯源的每日菜单，并记录每一餐与反应。">
+<meta property="og:title" content="小食逅">
+<meta property="og:description" content="6~24月龄婴幼儿辅食决策与记录工具，建议逐条可溯源。">
+<meta property="og:type" content="website">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/diary.css">
+<link rel="stylesheet" href="/css/account.css">
+<link rel="stylesheet" href="/css/meal-diary.css">
+<link rel="stylesheet" href="/css/meal-insights.css">
+<link rel="stylesheet" href="/css/food-atlas.css">
+<link rel="stylesheet" href="/css/ingredient-sheet.css">
+</head>
+<body>
+<a class="skip" href="#view">跳到主内容</a>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 21v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 11.6c.9-1.6 3.4-1.3 3.4.6 0 1.5-3.4 3.4-3.4 3.4s-3.4-1.9-3.4-3.4c0-1.9 2.5-2.2 3.4-.6z" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5A3.5 3.5 0 0 1 18 8v11.5H8.5A3.5 3.5 0 0 1 5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M18 8h1.5v11.5H18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 9h6M8.5 12.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.5 7.5c-1.7 0-3 1.3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v7.8a2.6 2.6 0 0 1-2.6 2.6H10l-4.4 3.6V17H6.6A2.6 2.6 0 0 1 4 14.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7l.9 2.1L15 10l-2.1.9L12 13l-.9-2.1L9 10l2.1-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 19c.6-3.4 2.8-5.2 5.5-5.2S13.9 15.6 14.5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="10.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.6 19c.3-2.4 1.6-3.8 3.2-3.8 1.2 0 2.2.8 2.7 2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 12h16c0 5-3.6 8.5-8 8.5S4 17 4 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0-2 1.4-2.6 1.4-4.5M14 8.5c0-2 1.4-2.6 1.4-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M19 5c-8 0-13 4-13 10 0 2 .8 3.6 2 4.6C9.4 15 13 11.6 17 10c-3.4 2.4-6.6 5.6-8 9.4 1 .4 2 .6 3 .6 6 0 7-7 7-15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.4C4.5 7.6 6.7 6 9 6c1.3 0 2.4.6 3 1.6C12.6 6.6 13.7 6 15 6c2.3 0 4.5 1.6 4.5 4.6 0 5-7.5 9.4-7.5 9.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.3 4.9 5.2.7-3.8 3.7.9 5.3-4.6-2.6-4.6 2.6.9-5.3L4.5 9.6l5.2-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" fill="currentColor"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4.5h11L19.5 8v11.5H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 4.5V8h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2 2 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 20v-6M12 20V8M17 20v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v6c0 4.6-3 8-7 9.4-4-1.4-7-4.8-7-9.4v-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 11.6l2.2 2.2 4-4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 20v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13c0-3.6-2.6-6-6.5-6 0 3.6 2.6 6 6.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 13c0-3.6 2.6-6 6.5-6 0 3.6-2.6 6-6.5 6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4.5v2.2M12 17.3v2.2M4.5 12h2.2M17.3 12h2.2M6.7 6.7l1.6 1.6M15.7 15.7l1.6 1.6M17.3 6.7l-1.6 1.6M8.3 15.7l-1.6 1.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9.5" y="4" width="5" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17v3M9 20h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 4.5v13M15 6.5v13" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 10.2a6 6 0 0 1-12 0C6 9.7 12 3.5 12 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.8 13.6c.9 1.4 2 2.1 3.2 2.1s2.3-.7 3.2-2.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.4" cy="10" r="1.1" fill="currentColor"/><circle cx="14.6" cy="10" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-meh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14.6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.4" cy="10" r="1.1" fill="currentColor"/><circle cx="14.6" cy="10" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-sick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.8 15c1 .8 1.6-.8 2.6 0s1.6-.8 2.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.4 9.4l2 1.2M15.6 9.4l-2 1.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 17v-4a5 5 0 0 1 10 0v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 17h14v3H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 4v2M5.5 6.5l1.4 1.4M18.5 6.5l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cookie" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8c0 2 1.4 3.4 3.2 3.4 1 0 1.8-.4 2.4-1A7.9 7.9 0 0 1 20 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="10" cy="11" r="1.1" fill="currentColor"/><circle cx="13" cy="15" r="1.1" fill="currentColor"/><circle cx="8.6" cy="15.4" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.8 6.8l10.4 10.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4.5h12v13a2.5 2.5 0 0 1-2.5 2.5H8.5A2.5 2.5 0 0 1 6 17.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h6M9 12.5h6M9 16h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="logo" href="#home" aria-label="小食逅首页"><img src="/icon.svg" alt="" width="41" height="41"><span>小食逅</span></a>
+    <time class="mobile-date" id="mobileDate"></time>
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <button data-tab="home" class="active" aria-current="page"><svg class="ic"><use href="#i-home"/></svg><span>今日概览</span></button>
+      <button data-tab="diary"><svg class="ic"><use href="#i-note"/></svg><span>辅食日记</span></button>
+      <button data-tab="kb"><svg class="ic"><use href="#i-book"/></svg><span>食材图鉴</span></button>
+      <button data-tab="ask"><svg class="ic"><use href="#i-chat"/></svg><span>喂养问答</span></button>
+      <button data-tab="me" class="profile-nav"><svg class="ic"><use href="#i-user"/></svg><span class="profile-label"><span>我的档案</span><small id="ageChip">生日待填写</small></span></button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="page-intro" id="pageIntro" hidden>
+    <div><h1 id="pageTitle"></h1><div class="page-date"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><time id="pageDate"></time></div></div>
+    <button class="btn intro-record" id="recordShortcut" data-action="goto-diary"><span aria-hidden="true">＋</span> 记一笔</button>
+  </div>
+  <div id="view" tabindex="-1" aria-busy="true"><p class="loading" role="status">正在读取辅食日记…</p></div>
+</main>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<dialog id="modal" class="modal hidden" aria-label="详情"><div class="modal-card"><button class="modal-x" id="modalX" aria-label="关闭弹窗">×</button><div id="modalBody"></div></div></dialog>
+<script src="/js/age.js"></script>
+<script src="/js/meal-recommendation.js"></script>
+<script src="/js/meal-nutrition.js"></script>
+<script src="/js/meal-insights-view.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
