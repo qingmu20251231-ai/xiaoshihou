@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "name": "菜单克数 / 做法 / 排敏观察（决策层菜单生成的事实源）",
+    "version": "v0.1.0",
+    "note": "来源为业主于 2026-11-14 提供的专业辅食菜单（10月龄两周示例）。克数均为熟食重量。6~9 与 12~24 月龄区间为外推，L3 复核前不渲染。",
+    "rule": "菜单生成只允许消费 status=ready 的条目"
+  },
+  "portions": [
+    {
+      "id": "6_9",
+      "label": "6~9月龄",
+      "status": "review_required",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "value": {
+        "staple_g": "20-40",
+        "veg_g": "10-25",
+        "protein_g": "10-20",
+        "fruit_g": "20-40",
+        "oil_g": "5",
+        "milk_ml": "600-800",
+        "meals_per_day": "1-2",
+        "weight_basis": "熟食重量（外推，待复核）"
+      },
+      "daily_cn": {
+        "value": {
+          "grain_g": "20-75",
+          "veg_g": "25-100",
+          "fruit_g": "25-100",
+          "protein_g": "25-75",
+          "egg_g": "15-50(至少1个蛋黄)",
+          "oil_g": "0-10",
+          "milk_ml": "600-800",
+          "meals_per_day": "2"
+        },
+        "status": "ready",
+        "citations": [
+          "cn-dg-2022-guide",
+          "cn-dg-2022-table-repro"
+        ],
+        "note": "每日总量·生重口径（中国居民膳食指南2022）"
+      }
+    },
+    {
+      "id": "10_12",
+      "label": "10~12月龄",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "value": {
+        "staple_g": "30-50",
+        "veg_g": "20-30",
+        "protein_g": "15-25",
+        "fruit_g": "30-50",
+        "oil_g": "5",
+        "oil_day_max_g": "10",
+        "milk_ml": "600-800",
+        "meals_per_day": "2",
+        "weight_basis": "熟食重量"
+      },
+      "daily_cn": {
+        "value": {
+          "grain_g": "20-75",
+          "veg_g": "25-100",
+          "fruit_g": "25-100",
+          "protein_g": "25-75",
+          "egg_g": "15-50(1个鸡蛋)",
+          "oil_g": "0-10",
+          "milk_ml": "600",
+          "meals_per_day": "2-3"
+        },
+        "status": "ready",
+        "citations": [
+          "cn-dg-2022-guide",
+          "cn-dg-2022-table-repro"
+        ],
+        "note": "每日总量·生重口径（中国居民膳食指南2022）"
+      }
+    },
+    {
+      "id": "12_24",
+      "label": "12~24月龄",
+      "status": "review_required",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "value": {
+        "staple_g": "50-100",
+        "veg_g": "50-100",
+        "protein_g": "50-75",
+        "fruit_g": "50-100",
+        "oil_g": "5-10",
+        "milk_ml": "400-600",
+        "meals_per_day": "3",
+        "weight_basis": "熟食重量（外推，待复核）"
+      },
+      "daily_cn": {
+        "value": {
+          "grain_g": "50-100",
+          "veg_g": "50-150",
+          "fruit_g": "50-150",
+          "protein_g": "50-75",
+          "egg_g": "50(1个鸡蛋)",
+          "oil_g": "5-15",
+          "milk_ml": "500",
+          "meals_per_day": "3"
+        },
+        "status": "ready",
+        "citations": [
+          "cn-dg-2022-guide",
+          "cn-dg-2022-table-repro"
+        ],
+        "note": "每日总量·生重口径（中国居民膳食指南2022）"
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "id": "grain",
+      "cat": "grain",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "粥：米1份加水6~8份熬至稠烂（稀粥能量不足）；面：煮软后剪短；软饭：米1:2水蒸软；糊：米粉/玉米面温水调匀加热成糊"
+    },
+    {
+      "id": "vegetable",
+      "cat": "vegetable",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "叶菜先焯水去草酸；蒸/煮软后压泥（6-7月）或切碎（8月+）；手指食物蒸至筷子一夹就软"
+    },
+    {
+      "id": "protein",
+      "cat": "protein",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "肉/鱼煮熟后打泥（6-7月）或切末（8月+），鱼彻底去刺；肝泥煮透勿半生；蛋羹：蛋黄+温水1:1.5过筛蒸8分钟"
+    },
+    {
+      "id": "fruit",
+      "cat": "fruit",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "刮泥或蒸软压泥；条状手指食物蒸软后给；圆粒水果必须切四瓣/对半"
+    },
+    {
+      "id": "dairy",
+      "cat": "dairy",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "原味无糖直接给；酸奶/奶酪作食物少量，1岁内不作主饮"
+    },
+    {
+      "id": "oil",
+      "cat": "oil",
+      "status": "ready",
+      "citations": [
+        "owner-menu-2026-11"
+      ],
+      "method": "粥/面/饭做好后滴约5g婴儿专用核桃油或亚麻籽油拌匀，全天不超过10g"
+    }
+  ],
+  "observation": {
+    "status": "ready",
+    "citations": [
+      "owner-menu-2026-11"
+    ],
+    "value": {
+      "watch": [
+        "皮肤：嘴巴周围、脸上、身上有无红疹、红斑、风团（一片片凸起的包）",
+        "肠胃：有无呕吐、拉肚子、便便带血丝或黏液、明显哭闹说肚子疼",
+        "呼吸和状态：有无打喷嚏流鼻涕、喘、声音哑、脸色不对、精神差"
+      ],
+      "onset": "一般几分钟到几小时内出现，慢的可能到第二天",
+      "action": "出现以上情况：停掉这个食材，记下吃的时间和量；症状轻先观察；重的（喘、脸肿、一直吐、精神不好）马上去医院",
+      "normal": "大便里有没消化的菜渣、便便颜色变了，不是过敏，是正常的，别因此停食材",
+      "reminders": [
+        "1岁以内不加盐、糖、蜂蜜",
+        "虾皮等提鲜≤3g，别加多",
+        "没吃过的食材按排敏节奏来，吃过确认没问题的随便组合",
+        "宝宝扭头闭嘴推开勺子就是饱了，别强喂",
+        "手指食物蒸到筷子一夹就软，长度比宝宝拳头长一点",
+        "核桃油、亚麻籽油买婴儿专用的，直接拌进做好的粥面饭里"
+      ]
+    }
+  },
+  "milk_by_age": {
+    "status": "ready",
+    "citations": [
+      "nhc-feeding-assessment-2024"
+    ],
+    "value": [
+      {
+        "age_m": 6,
+        "ml": "800-1000",
+        "times": "5-6"
+      },
+      {
+        "age_m": 8,
+        "ml": "700-800",
+        "times": "4-5"
+      },
+      {
+        "age_m": 12,
+        "ml": "600-700",
+        "times": "2-3"
+      },
+      {
+        "age_m": 18,
+        "ml": "400-600",
+        "times": "2-3"
+      },
+      {
+        "age_m": 24,
+        "ml": "400-600",
+        "times": "2-3"
+      }
+    ]
+  }
+}
