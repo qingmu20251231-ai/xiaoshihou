@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "name": "地域应季窗口",
+    "version": "v0.1.0",
+    "status": "region_provided",
+    "note": "业主于 2026-11-14 确认地域=四川·成都。ready 条目为双源一致（sc-rural-info-net + cd-seasonal-table）；单源条目为 review_required，L3 复核前不渲染。",
+    "region": "sc-chengdu"
+  },
+  "regions": [
+    {
+      "id": "sc-chengdu",
+      "name_cn": "四川·成都",
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "se-apple",
+      "food_id": "apple",
+      "region": "sc-chengdu",
+      "months": [
+        9,
+        10,
+        11
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-pear",
+      "food_id": "pear",
+      "region": "sc-chengdu",
+      "months": [
+        8,
+        9,
+        10
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-peach",
+      "food_id": "peach",
+      "region": "sc-chengdu",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-grape",
+      "food_id": "grape",
+      "region": "sc-chengdu",
+      "months": [
+        7,
+        8,
+        9
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-blueberry",
+      "food_id": "blueberry",
+      "region": "sc-chengdu",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-strawberry",
+      "food_id": "strawberry",
+      "region": "sc-chengdu",
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-kiwifruit",
+      "food_id": "kiwifruit",
+      "region": "sc-chengdu",
+      "months": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-orange",
+      "food_id": "orange",
+      "region": "sc-chengdu",
+      "months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-cherry",
+      "food_id": "cherry",
+      "region": "sc-chengdu",
+      "months": [
+        4,
+        5,
+        6
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-watermelon",
+      "food_id": "watermelon",
+      "region": "sc-chengdu",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-cantaloupe",
+      "food_id": "cantaloupe",
+      "region": "sc-chengdu",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-potato",
+      "food_id": "potato",
+      "region": "sc-chengdu",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-sweet_potato",
+      "food_id": "sweet_potato",
+      "region": "sc-chengdu",
+      "months": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-yam",
+      "food_id": "yam",
+      "region": "sc-chengdu",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-corn",
+      "food_id": "corn",
+      "region": "sc-chengdu",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-carrot",
+      "food_id": "carrot",
+      "region": "sc-chengdu",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-bok_choy",
+      "food_id": "bok_choy",
+      "region": "sc-chengdu",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-cabbage",
+      "food_id": "cabbage",
+      "region": "sc-chengdu",
+      "months": [
+        9,
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-tomato",
+      "food_id": "tomato",
+      "region": "sc-chengdu",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-cucumber",
+      "food_id": "cucumber",
+      "region": "sc-chengdu",
+      "months": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "status": "ready",
+      "citations": [
+        "sc-rural-info-net",
+        "cd-seasonal-table"
+      ]
+    },
+    {
+      "id": "se-pea",
+      "food_id": "pea",
+      "region": "sc-chengdu",
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "status": "review_required",
+      "citations": [
+        "cd-seasonal-table"
+      ]
+    }
+  ]
+}
