@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "name": "锚点表 · 交叉对拍基准值",
+    "version": "v0.1.0",
+    "note": "这里的每个期望值都来自 verify 抓取日志（Europe PMC 官方摘要 / USDA FDC 实测 / 官方通报口径）；库里数值必须与锚点一致，否则验真失败"
+  },
+  "anchors": [
+    {
+      "id": "fdc_spinach_fe",
+      "path": "foods.spinach.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 1.26,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_spinach_zn",
+      "path": "foods.spinach.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 0.45,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_spinach_energy",
+      "path": "foods.spinach.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 27,
+      "tol": 0.1
+    },
+    {
+      "id": "fdc_beef_fe",
+      "path": "foods.beef_lean.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 1.83,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_beef_zn",
+      "path": "foods.beef_lean.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 3.57,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_beef_energy",
+      "path": "foods.beef_lean.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 291,
+      "tol": 0.5
+    },
+    {
+      "id": "fdc_yolk_fe",
+      "path": "foods.egg_yolk.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 2.73,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_yolk_zn",
+      "path": "foods.egg_yolk.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 2.3,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_yolk_energy",
+      "path": "foods.egg_yolk.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 328,
+      "tol": 0.5
+    },
+    {
+      "id": "fdc_liver_fe",
+      "path": "foods.pork_liver.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 23.3,
+      "tol": 0.05
+    },
+    {
+      "id": "fdc_liver_zn",
+      "path": "foods.pork_liver.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 5.76,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_liver_energy",
+      "path": "foods.pork_liver.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 134,
+      "tol": 0.5
+    },
+    {
+      "id": "fdc_pumpkin_fe",
+      "path": "foods.pumpkin.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 0.8,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_pumpkin_zn",
+      "path": "foods.pumpkin.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 0.32,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_pumpkin_energy",
+      "path": "foods.pumpkin.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 26,
+      "tol": 0.1
+    },
+    {
+      "id": "fdc_broccoli_fe",
+      "path": "foods.broccoli.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 0.69,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_broccoli_zn",
+      "path": "foods.broccoli.nutrients.zinc_mg_100g.value",
+      "type": "number",
+      "expect": 0.42,
+      "tol": 0.01
+    },
+    {
+      "id": "fdc_broccoli_energy",
+      "path": "foods.broccoli.nutrients.energy_kcal_100g.value",
+      "type": "number",
+      "expect": 39,
+      "tol": 0.1
+    },
+    {
+      "id": "gb_zn_min",
+      "path": "gb_standards.gb10769.zinc_min_mg_100kj",
+      "type": "number",
+      "expect": 0.17,
+      "tol": 0.001
+    },
+    {
+      "id": "gb_zn_max",
+      "path": "gb_standards.gb10769.zinc_max_mg_100kj",
+      "type": "number",
+      "expect": 0.46,
+      "tol": 0.001
+    },
+    {
+      "id": "gb_na_max",
+      "path": "gb_standards.gb10769.sodium_max_mg_100kj",
+      "type": "number",
+      "expect": 24,
+      "tol": 0.01
+    },
+    {
+      "id": "rule_cf_start",
+      "path": "rules.iron_first.params.start_age_months",
+      "type": "number",
+      "expect": 6,
+      "tol": 0
+    },
+    {
+      "id": "rule_adapt_min",
+      "path": "rules.one_new_food_2to3_days.params.adaptation_days_min",
+      "type": "number",
+      "expect": 2,
+      "tol": 0
+    },
+    {
+      "id": "rule_adapt_max",
+      "path": "rules.one_new_food_2to3_days.params.adaptation_days_max",
+      "type": "number",
+      "expect": 3,
+      "tol": 0
+    },
+    {
+      "id": "rule_no_salt_age",
+      "path": "rules.no_salt_sugar_under_1y.params.banned_until_month",
+      "type": "number",
+      "expect": 12,
+      "tol": 0
+    },
+    {
+      "id": "rule_measure_q",
+      "path": "rules.measure_growth_every_3_months.params.interval_months",
+      "type": "number",
+      "expect": 3,
+      "tol": 0
+    },
+    {
+      "id": "rule_vitd",
+      "path": "rules.vitamin_d_400iu.params.daily_iu",
+      "type": "number",
+      "expect": 400,
+      "tol": 0
+    },
+    {
+      "id": "leap_spt_neg",
+      "path": "rules.peanut_early_intro.params.evidence",
+      "type": "contains",
+      "expect": "13.7% vs 摄入1.9%"
+    },
+    {
+      "id": "leap_spt_pos",
+      "path": "rules.peanut_early_intro.params.evidence",
+      "type": "contains",
+      "expect": "35.3% vs 10.6%"
+    },
+    {
+      "id": "eat_dose",
+      "path": "rules.peanut_early_intro.params.maintenance_dose",
+      "type": "contains",
+      "expect": "2g"
+    },
+    {
+      "id": "petit_dose_1",
+      "path": "rules.egg_intro_eczema_protocol.params.petit_dose",
+      "type": "contains",
+      "expect": "50mg"
+    },
+    {
+      "id": "petit_dose_2",
+      "path": "rules.egg_intro_eczema_protocol.params.petit_dose",
+      "type": "contains",
+      "expect": "250mg"
+    },
+    {
+      "id": "xr_cashew_pistachio",
+      "path": "cross_reactivity.groups.cashew_pistachio.clinical_cross_rate",
+      "type": "string",
+      "expect": "90-100%"
+    },
+    {
+      "id": "xr_walnut_pecan",
+      "path": "cross_reactivity.groups.walnut_pecan.clinical_cross_rate",
+      "type": "string",
+      "expect": "50-100%"
+    },
+    {
+      "id": "ws_t_ph",
+      "path": "growth_standards.standards.ws_t_423_2022.published",
+      "type": "string",
+      "expect": "2022-09-19"
+    },
+    {
+      "id": "ws_t_im",
+      "path": "growth_standards.standards.ws_t_423_2022.effective",
+      "type": "string",
+      "expect": "2023-03-01"
+    },
+    {
+      "id": "menu-10-12-staple",
+      "path": "menu_guide.portions.10_12.value.staple_g",
+      "type": "string",
+      "expect": "30-50",
+      "source": "owner-menu-2026-11"
+    },
+    {
+      "id": "menu-10-12-milk",
+      "path": "menu_guide.portions.10_12.value.milk_ml",
+      "type": "string",
+      "expect": "600-800",
+      "source": "owner-menu-2026-11"
+    },
+    {
+      "id": "menu-daily-10-12-grain",
+      "path": "menu_guide.portions.10_12.daily_cn.value.grain_g",
+      "type": "string",
+      "expect": "20-75",
+      "source": "cn-dg-2022-table-repro"
+    },
+    {
+      "id": "menu-daily-12-24-grain",
+      "path": "menu_guide.portions.12_24.daily_cn.value.grain_g",
+      "type": "string",
+      "expect": "50-100",
+      "source": "cn-dg-2022-table-repro"
+    },
+    {
+      "id": "nhc-freq-6-8",
+      "path": "rules.nhc_complementary_frequency.params.freq_6_8",
+      "type": "string",
+      "expect": "1-2",
+      "source": "nhc-feeding-assessment-2024"
+    },
+    {
+      "id": "nhc-hb-normal",
+      "path": "rules.nhc_hb_threshold.params.normal_hb_g_l",
+      "type": "number",
+      "expect": 110,
+      "tol": 0,
+      "source": "nhc-feeding-assessment-2024"
+    },
+    {
+      "id": "nhc-milk-6",
+      "path": "rules.nhc_milk_volume_by_age.params.ml_6",
+      "type": "string",
+      "expect": "800-1000",
+      "source": "nhc-feeding-assessment-2024"
+    },
+    {
+      "id": "honey-ban-months",
+      "path": "rules.honey_ban_under_1y.params.ban_under_months",
+      "type": "number",
+      "expect": 12,
+      "tol": 0,
+      "source": "aap-honey-2018"
+    },
+    {
+      "id": "mercury-avoid-shark",
+      "path": "rules.mercury_large_predatory_fish.params.avoid",
+      "type": "contains",
+      "expect": "鲨鱼",
+      "source": "cfsa-mercury-2026"
+    },
+    {
+      "id": "fdc-spinach-iron",
+      "path": "foods.spinach.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 1.26,
+      "tol": 0.001,
+      "source": "fdc-api"
+    },
+    {
+      "id": "fdc-beef_lean-iron",
+      "path": "foods.beef_lean.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 1.83,
+      "tol": 0.001,
+      "source": "fdc-api"
+    },
+    {
+      "id": "fdc-pork_liver-iron",
+      "path": "foods.pork_liver.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 23.3,
+      "tol": 0.001,
+      "source": "fdc-api"
+    },
+    {
+      "id": "fdc-chicken-iron",
+      "path": "foods.chicken.nutrients.iron_mg_100g.value",
+      "type": "number",
+      "expect": 0.3543,
+      "tol": 0.001,
+      "source": "fdc-api"
+    }
+  ]
+}
