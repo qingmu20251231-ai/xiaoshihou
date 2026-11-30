@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "date": "2026-11-14",
+    "region": "sc-chengdu",
+    "note": "扩库规格：34 种新食材 + 成都应季窗口。营养素取 USDA FDC（机验锚点）；最早月龄引 cn-dg-2022-guide；窒息形态引 us-choking-aap-cdc + china-ed-choking；应季双源 = sc-rural-info-net + cd-seasonal-table，双源一致者 ready，单源者 review_required。",
+    "foods": [
+      { "id": "apple", "name_cn": "苹果", "name_en": "Apple", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": [9, 10, 11], "se_status": "review_required" },
+      { "id": "pear", "name_cn": "梨", "name_en": "Pear", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": [8, 9, 10], "se_status": "review_required" },
+      { "id": "banana", "name_cn": "香蕉", "name_en": "Banana", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null, "note": "非四川本地应季，外购；乳胶-水果交叉反应当前为 excluded 不渲染" },
+      { "id": "peach", "name_cn": "桃", "name_en": "Peach", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": [6, 7, 8], "se_status": "review_required" },
+      { "id": "grape", "name_cn": "葡萄(安全切法)", "name_en": "Grape, quartered", "category": "fruit", "earliest": 8, "allergen": null, "choking": "round_slippery", "choking_prep": "去籽后纵向切四瓣，禁整粒", "se_months": [7, 8, 9], "se_status": "review_required" },
+      { "id": "blueberry", "name_cn": "蓝莓", "name_en": "Blueberry", "category": "fruit", "earliest": 8, "allergen": null, "choking": "round_slippery", "choking_prep": "对半切", "se_months": [6, 7, 8], "se_status": "review_required" },
+      { "id": "strawberry", "name_cn": "草莓", "name_en": "Strawberry", "category": "fruit", "earliest": 8, "allergen": null, "choking": null, "se_months": [12, 1, 2, 3, 4], "se_status": "review_required", "note": "口周接触性发红常见，非 IgE 过敏" },
+      { "id": "kiwifruit", "name_cn": "猕猴桃", "name_en": "Kiwifruit", "category": "fruit", "earliest": 8, "allergen": null, "choking": null, "se_months": [8, 9, 10, 11], "se_status": "review_required" },
+      { "id": "orange", "name_cn": "橙/柑橘", "name_en": "Orange", "category": "fruit", "earliest": 8, "allergen": null, "choking": null, "se_months": [11, 12, 1, 2], "se_status": "review_required" },
+      { "id": "mango", "name_cn": "芒果", "name_en": "Mango", "category": "fruit", "earliest": 8, "allergen": null, "choking": null, "se_months": null, "se_status": null, "note": "外购；漆酚接触性口周红常见" },
+      { "id": "cherry", "name_cn": "樱桃", "name_en": "Cherry", "category": "fruit", "earliest": 8, "allergen": null, "choking": "round_slippery", "choking_prep": "去核对半切", "se_months": [4, 5, 6], "se_status": "review_required" },
+      { "id": "watermelon", "name_cn": "西瓜", "name_en": "Watermelon", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": [6, 7, 8], "se_status": "ready" },
+      { "id": "cantaloupe", "name_cn": "哈密瓜/甜瓜", "name_en": "Cantaloupe", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": [6, 7, 8], "se_status": "ready" },
+
+      { "id": "rice", "name_cn": "大米/强化铁米粉", "name_en": "Rice", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null, "note": "首选强化铁米粉；自煮粥要稠" },
+      { "id": "millet", "name_cn": "小米", "name_en": "Millet", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null },
+      { "id": "oat", "name_cn": "燕麦", "name_en": "Oat", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null },
+      { "id": "potato", "name_cn": "土豆", "name_en": "Potato", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": [5, 6, 7, 8, 9], "se_status": "ready" },
+      { "id": "sweet_potato", "name_cn": "红薯", "name_en": "Sweet potato", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": [9, 10, 11, 12], "se_status": "review_required" },
+      { "id": "yam", "name_cn": "山药", "name_en": "Yam", "category": "grain", "earliest": 6, "allergen": null, "choking": null, "se_months": [10, 11, 12, 1, 2], "se_status": "review_required" },
+      { "id": "corn", "name_cn": "玉米", "name_en": "Sweet corn", "category": "grain", "earliest": 8, "allergen": null, "choking": "hard_granular_whole", "choking_prep": "1岁内打糊/切碎，禁整粒", "se_months": [5, 6, 7, 8, 9, 10], "se_status": "ready" },
+
+      { "id": "carrot", "name_cn": "胡萝卜", "name_en": "Carrot", "category": "vegetable", "earliest": 6, "allergen": null, "choking": null, "se_months": [10, 11, 12, 1, 2, 3], "se_status": "review_required" },
+      { "id": "bok_choy", "name_cn": "油菜/青菜", "name_en": "Bok choy", "category": "vegetable", "earliest": 6, "allergen": null, "choking": null, "se_months": [10, 11, 12, 1, 2, 3, 4, 5], "se_status": "ready", "note": "焯水后给" },
+      { "id": "cabbage", "name_cn": "大白菜", "name_en": "Cabbage", "category": "vegetable", "earliest": 6, "allergen": null, "choking": null, "se_months": [9, 10, 11, 12, 1, 2], "se_status": "ready" },
+      { "id": "tomato", "name_cn": "番茄", "name_en": "Tomato", "category": "vegetable", "earliest": 6, "allergen": null, "choking": null, "se_months": [5, 6, 7, 8, 9, 10, 11], "se_status": "ready", "note": "口周接触性发红常见，非 IgE 过敏" },
+      { "id": "cucumber", "name_cn": "黄瓜", "name_en": "Cucumber", "category": "vegetable", "earliest": 6, "allergen": null, "choking": null, "se_months": [5, 6, 7, 8, 9], "se_status": "ready", "note": "去皮去籽" },
+      { "id": "pea", "name_cn": "豌豆", "name_en": "Green pea", "category": "vegetable", "earliest": 8, "allergen": null, "choking": "hard_granular_whole", "choking_prep": "压泥/切碎，禁整粒", "se_months": [3, 4, 5, 6], "se_status": "review_required" },
+      { "id": "avocado", "name_cn": "牛油果", "name_en": "Avocado", "category": "fruit", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null, "note": "外购；高能量好脂肪" },
+
+      { "id": "chicken", "name_cn": "鸡肉", "name_en": "Chicken", "category": "meat", "earliest": 6, "allergen": null, "choking": null, "se_months": null, "se_status": null },
+      { "id": "salmon", "name_cn": "三文鱼", "name_en": "Salmon", "category": "fish", "earliest": 6, "allergen": "fish", "choking": null, "se_months": null, "se_status": null, "note": "彻底去刺；低汞高DHA" },
+      { "id": "cod", "name_cn": "鳕鱼", "name_en": "Cod", "category": "fish", "earliest": 6, "allergen": "fish", "choking": null, "se_months": null, "se_status": null, "note": "彻底去刺；选真鳕" },
+      { "id": "shrimp", "name_cn": "虾", "name_en": "Shrimp", "category": "crustacean", "earliest": 6, "allergen": "crustacean_shellfish", "choking": null, "se_months": null, "se_status": null, "note": "8大过敏原；首次极少量上午给" },
+      { "id": "tofu", "name_cn": "豆腐", "name_en": "Tofu", "category": "legume", "earliest": 6, "allergen": "soybean", "choking": null, "se_months": null, "se_status": null, "note": "8大过敏原(大豆)；选北豆腐" },
+      { "id": "yogurt", "name_cn": "无糖全脂酸奶", "name_en": "Plain whole-milk yogurt", "category": "dairy", "earliest": 8, "allergen": "milk", "choking": null, "se_months": null, "se_status": null, "note": "作食物少量，不作主饮" },
+      { "id": "cheese", "name_cn": "低钠奶酪", "name_en": "Low-sodium cheese", "category": "dairy", "earliest": 8, "allergen": "milk", "choking": null, "se_months": null, "se_status": null, "note": "选原制低钠" }
+    ]
+  }
+}
