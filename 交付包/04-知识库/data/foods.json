@@ -1,0 +1,2835 @@
+{
+  "meta": {
+    "name": "食物本体 · 种子集 (Food Ontology · Seed)",
+    "version": "v0.1.0",
+    "compiled": "2026-11-14",
+    "status_enum": "见 citations.json meta.status_enum",
+    "rule": "status=ready 的字段才可被应用渲染为建议；review_required 仅作引用展示；excluded 不渲染且不参与任何计算"
+  },
+  "foods": [
+    {
+      "id": "spinach",
+      "name_cn": "菠菜",
+      "name_en": "Spinach",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 1.26,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 0.45,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 27,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {
+        "nitrate_flag": {
+          "value": null,
+          "status": "excluded",
+          "note": "高硝酸盐蔬菜证据(EFSA)待人工获取后入库"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "beef_lean",
+      "name_cn": "牛肉(瘦)",
+      "name_en": "Beef, lean",
+      "category": "meat",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 1.83,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 3.57,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 291,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {},
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "egg_yolk",
+      "name_cn": "鸡蛋黄",
+      "name_en": "Egg yolk",
+      "category": "egg",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 2.73,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 2.3,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 328,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "egg",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016",
+            "petit-lancet2017"
+          ]
+        },
+        "early_intro_evidence": {
+          "value": "two_step_heated_egg_eczema",
+          "status": "ready",
+          "citations": [
+            "petit-lancet2017"
+          ]
+        },
+        "early_intro_protocol": {
+          "value": null,
+          "status": "review_required",
+          "note": "湿疹婴儿引入鸡蛋的两步法剂量(50mg→250mg)出处为PETIT，落地为家长指引前需L3复核"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "蛋类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "pork_liver",
+      "name_cn": "猪肝",
+      "name_en": "Pork liver",
+      "category": "meat_organ",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 23.3,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 5.76,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 134,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {
+        "vitamin_a_flag": {
+          "value": null,
+          "status": "excluded",
+          "note": "肝脏维生素A含量高、频次上限证据待获取"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "pumpkin",
+      "name_cn": "南瓜",
+      "name_en": "Pumpkin",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 0.8,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 0.32,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 26,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {},
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "broccoli",
+      "name_cn": "西兰花",
+      "name_en": "Broccoli",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 0.69,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 0.42,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 39,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "safety": {},
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "peanut",
+      "name_cn": "花生",
+      "name_en": "Peanut",
+      "category": "legume",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "peanut",
+          "status": "ready",
+          "citations": [
+            "leap-nejm2015"
+          ]
+        },
+        "early_intro_evidence": {
+          "value": "consumption_beats_avoidance",
+          "status": "ready",
+          "citations": [
+            "leap-nejm2015"
+          ]
+        },
+        "early_intro_protocol": {
+          "value": null,
+          "status": "review_required",
+          "note": "NIAID 2017 三条分级指引需人工下载官方PDF后落地"
+        },
+        "choking_risk_class": {
+          "value": "hard_granular_whole",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide",
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "豆类和坚果类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "egg",
+      "name_cn": "鸡蛋",
+      "name_en": "Hen's egg",
+      "category": "egg",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "egg",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016",
+            "petit-lancet2017"
+          ]
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "蛋类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cow_milk",
+      "name_cn": "牛奶",
+      "name_en": "Cow's milk",
+      "category": "milk",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "milk",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        },
+        "main_drink_before_12m": {
+          "value": null,
+          "status": "review_required",
+          "note": "「1岁内不以鲜牛奶为主饮」条款原文待定位（中国指南/WHO 2023）"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "fish",
+      "name_cn": "鱼",
+      "name_en": "Fish",
+      "category": "fish",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "fish",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        },
+        "mercury_flag": {
+          "value": null,
+          "status": "excluded",
+          "note": "大型掠食鱼汞限值(FDA/EPA建议)待人工获取"
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "crustacean",
+      "name_cn": "虾蟹等甲壳类",
+      "name_en": "Crustacean shellfish",
+      "category": "seafood",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "crustacean_shellfish",
+          "status": "ready",
+          "citations": [
+            "pmc11764718-crustacean"
+          ]
+        },
+        "cross_group": {
+          "value": "crustacean_group",
+          "status": "ready",
+          "citations": [
+            "pmc11764718-crustacean"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "wheat",
+      "name_cn": "小麦",
+      "name_en": "Wheat",
+      "category": "grain",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "wheat",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "soybean",
+      "name_cn": "大豆",
+      "name_en": "Soybean",
+      "category": "legume",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "soybean",
+          "status": "draft",
+          "citations": [
+            "allergen-org"
+          ]
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "豆类和坚果类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "sesame",
+      "name_cn": "芝麻",
+      "name_en": "Sesame",
+      "category": "seed",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "sesame",
+          "status": "draft",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        },
+        "note": "EAT 将芝麻列为六种早期引入致敏食物之一；美国法规清单地位待L3复核"
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "tree_nuts",
+      "name_cn": "坚果(整粒)",
+      "name_en": "Tree nuts (whole)",
+      "category": "nut",
+      "nutrients": {},
+      "safety": {
+        "allergen_family": {
+          "value": "tree_nuts",
+          "status": "ready",
+          "citations": [
+            "nutrients-2024-treenut-review"
+          ]
+        },
+        "choking_risk_class": {
+          "value": "hard_granular_whole",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide",
+            "china-ed-choking",
+            "us-choking-aap-cdc"
+          ]
+        },
+        "cross_group": {
+          "value": "anacardiaceae_pair",
+          "status": "ready",
+          "citations": [
+            "nutrients-2024-treenut-review",
+            "sciencedirect-treenut-andorf"
+          ],
+          "note": "指腰果-开心果对；同科其余组合待补"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "grape_whole",
+      "name_cn": "葡萄(整粒)",
+      "name_en": "Whole grape",
+      "category": "fruit",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "round_slippery",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ]
+        },
+        "prep_rule": {
+          "value": "去核后纵向切四瓣",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cherry_tomato_whole",
+      "name_cn": "樱桃番茄(整粒)",
+      "name_en": "Whole cherry tomato",
+      "category": "vegetable",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "round_slippery",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      }
+    },
+    {
+      "id": "jelly",
+      "name_cn": "果冻",
+      "name_en": "Jelly cup",
+      "category": "snack",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "elastic_adhesive",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide",
+            "china-ed-choking"
+          ]
+        },
+        "guideline_ban": {
+          "value": "中国指南准则五明确点名避免；急诊建议3岁内不给",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide",
+            "china-ed-choking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hotdog_round_slice",
+      "name_cn": "火腿肠/香肠(圆片)",
+      "name_en": "Hot dog / sausage (round slice)",
+      "category": "meat_product",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "round_slices",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "prep_rule": {
+          "value": "纵向切成细条，不切圆片",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "popcorn",
+      "name_cn": "爆米花",
+      "name_en": "Popcorn",
+      "category": "snack",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "hard_granular",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard_candy",
+      "name_cn": "硬糖",
+      "name_en": "Hard candy",
+      "category": "snack",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "hard_granular",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sticky_rice_ball",
+      "name_cn": "汤圆/年糕等黏糯米食品",
+      "name_en": "Sticky rice ball",
+      "category": "snack",
+      "nutrients": {},
+      "safety": {
+        "choking_risk_class": {
+          "value": "soft_sticky",
+          "status": "ready",
+          "citations": [
+            "china-ed-choking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "honey",
+      "name_cn": "蜂蜜",
+      "name_en": "Honey",
+      "category": "sweetener",
+      "nutrients": {},
+      "safety": {
+        "ban_under_12m": {
+          "value": true,
+          "status": "ready",
+          "citations": [
+            "aap-honey-2018"
+          ],
+          "note": "1岁内禁蜂蜜及含蜂蜜制品（肉毒杆菌芽孢，普通烹煮无法灭活）"
+        }
+      }
+    },
+    {
+      "id": "broad_bean",
+      "name_cn": "蚕豆/蚕豆制品",
+      "name_en": "Fava bean",
+      "category": "legume",
+      "nutrients": {},
+      "safety": {
+        "g6pd_flag": {
+          "value": "fava_beans_banned_for_g6pd",
+          "status": "review_required",
+          "citations": [
+            "g6pd-consensus"
+          ],
+          "note": "G6PD缺乏者终生禁食新鲜蚕豆及制品；此为代谢性溶血风险，不是IgE过敏，应用内标签必须区分"
+        }
+      }
+    },
+    {
+      "id": "apple",
+      "name_cn": "苹果",
+      "name_en": "Apple",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "pear",
+      "name_cn": "梨",
+      "name_en": "Pear",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "banana",
+      "name_cn": "香蕉",
+      "name_en": "Banana",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "非四川本地应季，外购；乳胶-水果交叉反应当前为 excluded 不渲染",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "peach",
+      "name_cn": "桃",
+      "name_en": "Peach",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "grape",
+      "name_cn": "葡萄(安全切法)",
+      "name_en": "Grape, quartered",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": "round_slippery",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ],
+          "note": "去籽后纵向切四瓣，禁整粒"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "blueberry",
+      "name_cn": "蓝莓",
+      "name_en": "Blueberry",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": "round_slippery",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ],
+          "note": "对半切"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "strawberry",
+      "name_cn": "草莓",
+      "name_en": "Strawberry",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "口周接触性发红常见，非 IgE 过敏",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "kiwifruit",
+      "name_cn": "猕猴桃",
+      "name_en": "Kiwifruit",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "orange",
+      "name_cn": "橙/柑橘",
+      "name_en": "Orange",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "mango",
+      "name_cn": "芒果",
+      "name_en": "Mango",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "外购；漆酚接触性口周红常见",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cherry",
+      "name_cn": "樱桃",
+      "name_en": "Cherry",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": "round_slippery",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ],
+          "note": "去核对半切"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "watermelon",
+      "name_cn": "西瓜",
+      "name_en": "Watermelon",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cantaloupe",
+      "name_cn": "哈密瓜/甜瓜",
+      "name_en": "Cantaloupe",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "rice",
+      "name_cn": "大米/强化铁米粉",
+      "name_en": "Rice",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "首选强化铁米粉；自煮粥要稠",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "millet",
+      "name_cn": "小米",
+      "name_en": "Millet",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "oat",
+      "name_cn": "燕麦",
+      "name_en": "Oat",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "potato",
+      "name_cn": "土豆",
+      "name_en": "Potato",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "sweet_potato",
+      "name_cn": "红薯",
+      "name_en": "Sweet potato",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "yam",
+      "name_cn": "山药",
+      "name_en": "Yam",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "corn",
+      "name_cn": "玉米",
+      "name_en": "Sweet corn",
+      "category": "grain",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": "hard_granular_whole",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ],
+          "note": "1岁内打糊/切碎，禁整粒"
+        }
+      },
+      "cn7_class": {
+        "value": "谷薯类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "carrot",
+      "name_cn": "胡萝卜",
+      "name_en": "Carrot",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "bok_choy",
+      "name_cn": "油菜/青菜",
+      "name_en": "Bok choy",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "焯水后给",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "含维生素A丰富的深色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cabbage",
+      "name_cn": "大白菜",
+      "name_en": "Cabbage",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "tomato",
+      "name_cn": "番茄",
+      "name_en": "Tomato",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "口周接触性发红常见，非 IgE 过敏",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cucumber",
+      "name_cn": "黄瓜",
+      "name_en": "Cucumber",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "去皮去籽",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "pea",
+      "name_cn": "豌豆",
+      "name_en": "Green pea",
+      "category": "vegetable",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": "hard_granular_whole",
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc",
+            "china-ed-choking"
+          ],
+          "note": "压泥/切碎，禁整粒"
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "avocado",
+      "name_cn": "牛油果",
+      "name_en": "Avocado",
+      "category": "fruit",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "外购；高能量好脂肪",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "其他浅色蔬果",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "chicken",
+      "name_cn": "鸡肉",
+      "name_en": "Chicken",
+      "category": "meat",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": 0.3543,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "zinc_mg_100g": {
+          "value": 0.6545,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        },
+        "energy_kcal_100g": {
+          "value": 106.034,
+          "status": "ready",
+          "citations": [
+            "fdc-api"
+          ]
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "salmon",
+      "name_cn": "三文鱼",
+      "name_en": "Salmon",
+      "category": "fish",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "fish",
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "彻底去刺；低汞高DHA",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cod",
+      "name_cn": "鳕鱼",
+      "name_en": "Cod",
+      "category": "fish",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "fish",
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "彻底去刺；选真鳕",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "shrimp",
+      "name_cn": "虾",
+      "name_en": "Shrimp",
+      "category": "crustacean",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "crustacean_shellfish",
+          "status": "ready",
+          "citations": [
+            "pmc11764718-crustacean"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "8大过敏原；首次极少量上午给",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "动物性食物(鱼禽肉及内脏)",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "tofu",
+      "name_cn": "豆腐",
+      "name_en": "Tofu",
+      "category": "legume",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 6,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "soybean",
+          "status": "ready",
+          "citations": [
+            "allergen-org"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "8大过敏原(大豆)；选北豆腐",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "豆类和坚果类",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "yogurt",
+      "name_cn": "无糖全脂酸奶",
+      "name_en": "Plain whole-milk yogurt",
+      "category": "dairy",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "milk",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "作食物少量，不作主饮",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "奶类及奶制品",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
+      "id": "cheese",
+      "name_cn": "低钠奶酪",
+      "name_en": "Low-sodium cheese",
+      "category": "dairy",
+      "nutrients": {
+        "iron_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "zinc_mg_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        },
+        "energy_kcal_100g": {
+          "value": null,
+          "status": "review_required",
+          "note": "USDA FDC 数值待补（抓取受限流），补齐前不渲染"
+        }
+      },
+      "introduction": {
+        "earliest_month": {
+          "value": 8,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "allergen_family": {
+          "value": "milk",
+          "status": "ready",
+          "citations": [
+            "eat-nejm2016"
+          ]
+        },
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        },
+        "note_general": {
+          "value": "选原制低钠",
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "奶类及奶制品",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    }
+  ]
+}
