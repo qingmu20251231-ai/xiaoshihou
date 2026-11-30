@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "name": "过敏原家族",
+    "version": "v0.1.0",
+    "note": "family 与 iuis 字段为结构性信息；八大家族为国际公认（美国 FALCPA 8大），欧盟为14类（含芹菜/芥末/羽扇豆等，待补）"
+  },
+  "families": [
+    {"id": "milk", "name_cn": "牛奶", "iuis_prefix": "Bos d", "status": "ready", "citations": ["eat-nejm2016"]},
+    {"id": "egg", "name_cn": "鸡蛋", "iuis_prefix": "Gal d", "status": "ready", "citations": ["eat-nejm2016", "petit-lancet2017"]},
+    {"id": "peanut", "name_cn": "花生", "iuis_prefix": "Ara h", "status": "ready", "citations": ["leap-nejm2015", "allergen-org"]},
+    {"id": "tree_nuts", "name_cn": "树坚果", "iuis_prefix": null, "status": "ready", "citations": ["nutrients-2024-treenut-review"]},
+    {"id": "fish", "name_cn": "鱼", "iuis_prefix": null, "status": "ready", "citations": ["eat-nejm2016"]},
+    {"id": "crustacean_shellfish", "name_cn": "甲壳类", "iuis_prefix": null, "status": "ready", "citations": ["pmc11764718-crustacean"]},
+    {"id": "wheat", "name_cn": "小麦", "iuis_prefix": "Tri a", "status": "ready", "citations": ["allergen-org"]},
+    {"id": "soybean", "name_cn": "大豆", "iuis_prefix": "Gly m", "status": "draft", "citations": ["allergen-org"]},
+    {"id": "sesame", "name_cn": "芝麻", "iuis_prefix": null, "status": "draft", "citations": ["eat-nejm2016"]}
+  ]
+}
