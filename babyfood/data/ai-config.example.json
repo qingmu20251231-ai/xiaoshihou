@@ -1,0 +1,7 @@
+{
+  "_comment": "复制本文件为 ai-config.json 并填入真实值。baseUrl 为 OpenAI 兼容地址(到 /v1 为止)。不配置则应用自动降级为离线本地知识库问答。",
+  "baseUrl": "https://api.openai.com/v1",
+  "apiKey": "sk-xxxxxxxxxxxxxxxx",
+  "model": "gpt-4o-mini",
+  "temperature": 0.3
+}

@@ -1,0 +1,11 @@
+{
+  "name": "小食逅",
+  "short_name": "小食逅",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7f0",
+  "theme_color": "#efefe3",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

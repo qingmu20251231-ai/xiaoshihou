@@ -1,0 +1,13 @@
+{
+  "name": "babyfood-assistant",
+  "version": "3.0.0",
+  "private": true,
+  "description": "宝宝辅食记录与知识库",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node babyfood/server.js",
+    "verify:kb": "node 交付包/04-知识库/verify/verify.js"
+  }
+}

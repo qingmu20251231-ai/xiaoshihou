@@ -1,0 +1,7 @@
+babyfood/data/state.json*
+babyfood/data/ai-config.json
+*.log
+__pycache__/
+*.pyc
+node_modules/
+.serena/
