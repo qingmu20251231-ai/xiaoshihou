@@ -1,0 +1,555 @@
+[
+ {
+  "sec": "首页",
+  "name": "打开首页渲染菜单卡",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "n=3"
+ },
+ {
+  "sec": "首页",
+  "name": "换一批→菜单变化",
+  "status": "PASS",
+  "ms": 46,
+  "detail": "same"
+ },
+ {
+  "sec": "首页",
+  "name": "门禁行显示",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "n=2"
+ },
+ {
+  "sec": "首页",
+  "name": "记一笔按钮→跳日记",
+  "status": "PASS",
+  "ms": 73,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "昨天有1笔基线记录",
+  "status": "PASS",
+  "ms": 30,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "未来日期按钮禁用",
+  "status": "PASS",
+  "ms": 1,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "‹更早 翻页",
+  "status": "PASS",
+  "ms": 45,
+  "detail": "unchanged"
+ },
+ {
+  "sec": "日记",
+  "name": "›更近 回翻",
+  "status": "PASS",
+  "ms": 34,
+  "detail": "back"
+ },
+ {
+  "sec": "日记",
+  "name": "今天居中(选中日在视口中央)",
+  "status": "PASS",
+  "ms": 32,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "餐次选择",
+  "status": "PASS",
+  "ms": 31,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "搜索过滤食材",
+  "status": "PASS",
+  "ms": 29,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "点选食材→高亮",
+  "status": "PASS",
+  "ms": 19,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "再点→取消选择",
+  "status": "PASS",
+  "ms": 32,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "有搜索词但没选→提示点选",
+  "status": "PASS",
+  "ms": 285,
+  "detail": "先点选搜索出的食材；图谱没有就点绿色「+ 创建」"
+ },
+ {
+  "sec": "日记",
+  "name": "清空搜索→默认20个chips",
+  "status": "PASS",
+  "ms": 17,
+  "detail": "n=20"
+ },
+ {
+  "sec": "日记",
+  "name": "反应=有点抗拒",
+  "status": "PASS",
+  "ms": 29,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "选食材+保存→落盘",
+  "status": "PASS",
+  "ms": 31,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "保存后今日出现新记录",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "刷新后记录仍在(真持久化)",
+  "status": "PASS",
+  "ms": 47,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "删除记录",
+  "status": "PASS",
+  "ms": 40,
+  "detail": "still"
+ },
+ {
+  "sec": "日记",
+  "name": "删除后刷新仍不在",
+  "status": "PASS",
+  "ms": 2,
+  "detail": "back"
+ },
+ {
+  "sec": "日记",
+  "name": "闪删：删除后立刻刷新不复活",
+  "status": "PASS",
+  "ms": 111,
+  "detail": "n"
+ },
+ {
+  "sec": "日记",
+  "name": "图谱外食物→绿色创建按钮可见",
+  "status": "PASS",
+  "ms": 11,
+  "detail": "bg"
+ },
+ {
+  "sec": "日记",
+  "name": "点创建→弹窗预填名称",
+  "status": "PASS",
+  "ms": 52,
+  "detail": "审计兔肉A"
+ },
+ {
+  "sec": "日记",
+  "name": "保存自定义→自动勾选",
+  "status": "PASS",
+  "ms": 37,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "含自定义食物可保存一笔",
+  "status": "PASS",
+  "ms": 48,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "清理:删除该笔",
+  "status": "PASS",
+  "ms": 33,
+  "detail": "still"
+ },
+ {
+  "sec": "日记",
+  "name": "直接保存未知食物→自动弹新建",
+  "status": "PASS",
+  "ms": 279,
+  "detail": "modal"
+ },
+ {
+  "sec": "日记",
+  "name": "弹窗关闭按钮",
+  "status": "PASS",
+  "ms": 27,
+  "detail": ""
+ },
+ {
+  "sec": "日记",
+  "name": "语音按钮→有反馈不崩溃",
+  "status": "PASS",
+  "ms": 284,
+  "detail": "语音识别出错：not-allowed"
+ },
+ {
+  "sec": "地图",
+  "name": "进入查一查默认地图",
+  "status": "PASS",
+  "ms": 68,
+  "detail": "n=46"
+ },
+ {
+  "sec": "地图",
+  "name": "搜索框过滤",
+  "status": "PASS",
+  "ms": 10,
+  "detail": "n=1"
+ },
+ {
+  "sec": "地图",
+  "name": "筛选:只吃过的",
+  "status": "PASS",
+  "ms": 15,
+  "detail": "n=2"
+ },
+ {
+  "sec": "地图",
+  "name": "筛选:没吃过的",
+  "status": "PASS",
+  "ms": 36,
+  "detail": "n=44"
+ },
+ {
+  "sec": "地图",
+  "name": "筛选:过敏标记(空)",
+  "status": "PASS",
+  "ms": 22,
+  "detail": "n=0"
+ },
+ {
+  "sec": "食材详情",
+  "name": "点食材→弹窗(风险/吃过/来源)",
+  "status": "PASS",
+  "ms": 47,
+  "detail": "modal"
+ },
+ {
+  "sec": "食材详情",
+  "name": "标记过敏生效",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "sticker"
+ },
+ {
+  "sec": "食材详情",
+  "name": "解除过敏标记",
+  "status": "PASS",
+  "ms": 32,
+  "detail": "toast"
+ },
+ {
+  "sec": "排敏",
+  "name": "3天计划显示第1天",
+  "status": "PASS",
+  "ms": 4,
+  "detail": " 鸡蛋黄 · 3天尝试\n开始于 2026-11-24 · 今天是第 1 天\n第1"
+ },
+ {
+  "sec": "排敏",
+  "name": "去记录今天反应→跳日记预勾",
+  "status": "PASS",
+  "ms": 33,
+  "detail": "diary+preselect"
+ },
+ {
+  "sec": "首页",
+  "name": "尝试中胶囊出现",
+  "status": "PASS",
+  "ms": 35,
+  "detail": "n=1"
+ },
+ {
+  "sec": "首页",
+  "name": "点胶囊→尝试计划弹窗",
+  "status": "PASS",
+  "ms": 898,
+  "detail": "trial modal"
+ },
+ {
+  "sec": "补记",
+  "name": "补记后 meals+1",
+  "status": "PASS",
+  "ms": 5,
+  "detail": "n"
+ },
+ {
+  "sec": "日记",
+  "name": "补记记录带补记标签",
+  "status": "PASS",
+  "ms": 21,
+  "detail": "n=1"
+ },
+ {
+  "sec": "日记",
+  "name": "删除补记记录",
+  "status": "PASS",
+  "ms": 50,
+  "detail": "still"
+ },
+ {
+  "sec": "应季",
+  "name": "应季tab本月条目",
+  "status": "PASS",
+  "ms": 81,
+  "detail": "months"
+ },
+ {
+  "sec": "应季",
+  "name": "切换月份→内容变化",
+  "status": "PASS",
+  "ms": 28,
+  "detail": "same"
+ },
+ {
+  "sec": "红线",
+  "name": "风险红线含蜂蜜禁用",
+  "status": "PASS",
+  "ms": 67,
+  "detail": "honey"
+ },
+ {
+  "sec": "来源",
+  "name": "来源列表非空",
+  "status": "PASS",
+  "ms": 29,
+  "detail": "len"
+ },
+ {
+  "sec": "自定义",
+  "name": "地图添加自定义食物",
+  "status": "PASS",
+  "ms": 68,
+  "detail": "btn"
+ },
+ {
+  "sec": "自定义",
+  "name": "保存后地图出现+未验真标",
+  "status": "PASS",
+  "ms": 32,
+  "detail": "cell"
+ },
+ {
+  "sec": "自定义",
+  "name": "打开自定义详情可删除",
+  "status": "PASS",
+  "ms": 47,
+  "detail": "del-btn"
+ },
+ {
+  "sec": "自定义",
+  "name": "删除自定义",
+  "status": "PASS",
+  "ms": 38,
+  "detail": "gone"
+ },
+ {
+  "sec": "问答",
+  "name": "空问题不发送",
+  "status": "PASS",
+  "ms": 47,
+  "detail": "input"
+ },
+ {
+  "sec": "问答",
+  "name": "空发送→气泡数不变",
+  "status": "PASS",
+  "ms": 41,
+  "detail": "n=1"
+ },
+ {
+  "sec": "问答",
+  "name": "回答含结论+蜂蜜禁用",
+  "status": "PASS",
+  "ms": 6,
+  "detail": "（离线模式·本地已验真知识库）\n【结论】纠正：12月龄内禁蜂蜜及含蜂蜜制品（肉毒"
+ },
+ {
+  "sec": "问答",
+  "name": "刷新后问答仍在",
+  "status": "PASS",
+  "ms": 45,
+  "detail": "gone"
+ },
+ {
+  "sec": "问答",
+  "name": "强制模型+未配置→应拒绝离线答",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "got: 已开启「强制依赖模型」，但模型未配置。请到 我的 → AI "
+ },
+ {
+  "sec": "问答",
+  "name": "清空问答记录",
+  "status": "PASS",
+  "ms": 19,
+  "detail": "btn"
+ },
+ {
+  "sec": "问答",
+  "name": "清空后0条",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "cleared"
+ },
+ {
+  "sec": "档案",
+  "name": "改小名保存→持久",
+  "status": "PASS",
+  "ms": 6,
+  "detail": ""
+ },
+ {
+  "sec": "档案",
+  "name": "刷新后小名仍在",
+  "status": "PASS",
+  "ms": 54,
+  "detail": "审计宝宝"
+ },
+ {
+  "sec": "AI配置",
+  "name": "保存配置→提示",
+  "status": "PASS",
+  "ms": 292,
+  "detail": "AI 配置已保存并生效"
+ },
+ {
+  "sec": "AI配置",
+  "name": "测试连接给出结果(失败提示)",
+  "status": "PASS",
+  "ms": 110,
+  "detail": "调用失败：fetch failed"
+ },
+ {
+  "sec": "AI配置",
+  "name": "刷新后掩码密钥保留",
+  "status": "PASS",
+  "ms": 591,
+  "detail": "nav"
+ },
+ {
+  "sec": "AI配置",
+  "name": "掩码显示(不回显明文)",
+  "status": "PASS",
+  "ms": 0,
+  "detail": "mask=••••udit"
+ },
+ {
+  "sec": "AI配置",
+  "name": "清除密钥",
+  "status": "PASS",
+  "ms": 18,
+  "detail": ""
+ },
+ {
+  "sec": "AI配置",
+  "name": "清除后显示未配置",
+  "status": "PASS",
+  "ms": 5,
+  "detail": ""
+ },
+ {
+  "sec": "导出",
+  "name": "导出JSON",
+  "status": "PASS",
+  "ms": 0,
+  "detail": "babyfood-data.json"
+ },
+ {
+  "sec": "导出",
+  "name": "导出CSV",
+  "status": "PASS",
+  "ms": 0,
+  "detail": "babyfood-diary.csv"
+ },
+ {
+  "sec": "危险",
+  "name": "清空数据(confirm)→引导页",
+  "status": "PASS",
+  "ms": 771,
+  "detail": "hero"
+ },
+ {
+  "sec": "危险",
+  "name": "恢复基线成功",
+  "status": "PASS",
+  "ms": 5,
+  "detail": "n"
+ },
+ {
+  "sec": "并发",
+  "name": "A先存B后存→A的记录不丢",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "A=1 B=1"
+ },
+ {
+  "sec": "手机",
+  "name": "首页无横向溢出",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "sw"
+ },
+ {
+  "sec": "手机",
+  "name": "五tab切换均有内容",
+  "status": "PASS",
+  "ms": 0,
+  "detail": ""
+ },
+ {
+  "sec": "手机",
+  "name": "输入16px(防iOS缩放)",
+  "status": "PASS",
+  "ms": 1,
+  "detail": ""
+ },
+ {
+  "sec": "手机",
+  "name": "创建按钮手机可见",
+  "status": "PASS",
+  "ms": 3,
+  "detail": "bg"
+ },
+ {
+  "sec": "手机",
+  "name": "保存直接弹新建窗",
+  "status": "PASS",
+  "ms": 57,
+  "detail": "modal"
+ },
+ {
+  "sec": "手机",
+  "name": "无页面JS错误",
+  "status": "PASS",
+  "ms": 0,
+  "detail": ""
+ }
+]
