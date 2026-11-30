@@ -1,0 +1,79 @@
+{
+  "meta": {
+    "name": "交叉反应谱系",
+    "version": "v0.1.0",
+    "rule": "组内任一食物确认过敏 → 整组从推荐池移除并在过敏台账中互相提示；组标记为 excluded 的不参与应用逻辑"
+  },
+  "groups": [
+    {
+      "id": "cashew_pistachio",
+      "name_cn": "腰果-开心果",
+      "clinical_cross_rate": "90-100%",
+      "detail": "DBPCFC：开心果原发者100%对腰果反应；腰果原发者91%对开心果反应(Andorf 2017)",
+      "status": "ready",
+      "citations": [
+        "nutrients-2024-treenut-review",
+        "sciencedirect-treenut-andorf"
+      ],
+      "food_ids": []
+    },
+    {
+      "id": "walnut_pecan",
+      "name_cn": "核桃-碧根果",
+      "clinical_cross_rate": "50-100%",
+      "detail": "同科(胡桃科)交叉最强组合之一",
+      "status": "ready",
+      "citations": [
+        "nutrients-2024-treenut-review"
+      ],
+      "food_ids": [
+        "tree_nuts"
+      ]
+    },
+    {
+      "id": "crustacean_group",
+      "name_cn": "甲壳类之间（虾-蟹-龙虾）",
+      "clinical_cross_rate": "高",
+      "detail": "原肌球蛋白等抗原表位高度相似；美国甲壳类过敏患病率约1.3%，虾为首要触发",
+      "status": "ready",
+      "citations": [
+        "pmc11764718-crustacean"
+      ],
+      "food_ids": [
+        "shrimp",
+        "crustacean"
+      ]
+    },
+    {
+      "id": "cashew_mango_kernel",
+      "name_cn": "腰果-芒果核仁（非果肉）",
+      "clinical_cross_rate": null,
+      "detail": "同漆树科；交叉反应限于果核仁，不与芒果果肉混淆",
+      "status": "draft",
+      "citations": [
+        "sciencedirect-treenut-andorf"
+      ],
+      "food_ids": []
+    },
+    {
+      "id": "birch_pollen_fruit",
+      "name_cn": "桦树花粉-水果（口腔过敏综合征, PR-10）",
+      "clinical_cross_rate": null,
+      "detail": null,
+      "status": "excluded",
+      "citations": [],
+      "note": "权威原文未获取，禁止入库",
+      "food_ids": []
+    },
+    {
+      "id": "latex_fruit",
+      "name_cn": "乳胶-水果（香蕉/牛油果/猕猴桃）",
+      "clinical_cross_rate": null,
+      "detail": null,
+      "status": "excluded",
+      "citations": [],
+      "note": "权威原文未获取，禁止入库",
+      "food_ids": []
+    }
+  ]
+}
