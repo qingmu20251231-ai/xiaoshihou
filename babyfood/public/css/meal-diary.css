@@ -1,0 +1,193 @@
+/* A working plate and an illustrated ingredient shelf. */
+.plate-studio { --pottery: #fcf8e9; --clay: #a05635; --mat: #c5bca0; }
+.studio-toolbar, .studio-date, .pantry-heading, .meal-observation > h2 {
+  display: flex;
+  align-items: center;
+}
+.studio-toolbar { justify-content: space-between; flex-wrap: wrap; gap: 9px 16px; margin: 0 0 15px; }
+.studio-toolbar #mealChips { gap: 4px; padding: 4px; background: #ebece1; border-radius: 30px; }
+.studio-toolbar #mealChips button {
+  padding: 5px 13px; min-height: 34px; border-radius: 20px; border: none; color: #526050; background: transparent;
+}
+.studio-toolbar #mealChips .picked { color: #fffdf2; background: #345640; box-shadow: 0 1px 4px #31452e20; }
+.studio-date { gap: 8px; }
+.studio-date button {
+  display: inline-flex; align-items: center; gap: 5px; color: #415941; font-size: 13px; min-height: 38px;
+  border: none; border-radius: 8px; background: transparent; padding: 5px 9px;
+}
+.studio-date button:first-child { border: 1px solid #cdd4c4; background: var(--card); }
+.studio-date .ic { width: 15px; height: 15px; }
+.plate-workspace {
+  display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); align-items: stretch;
+  border: 1px solid #d8dbcc; border-radius: 22px; overflow: hidden; background: #fffdf7;
+  box-shadow: 0 4px 14px #554d2e08;
+}
+.plate-scene {
+  display: grid; grid-template-rows: auto minmax(208px,1fr) auto; justify-items: center;
+  min-width: 0; padding: 22px 12px 19px;
+  color: #4c3827; background-color: #eadac0;
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 17px,#b66d4820 17px 25px,transparent 25px 30px,#b66d481b 30px 32px),
+    repeating-linear-gradient(0deg,transparent 0 17px,#b66d4820 17px 25px,transparent 25px 30px,#b66d481b 30px 32px);
+}
+.plate-scene h2 {
+  color: #67482e; text-align: center; font-family: "Songti SC","STSong","SimSun",serif;
+  font-size: clamp(22px,2.2vw,32px); letter-spacing: .04em; font-weight: 700; line-height: 1.25;
+  margin: 0 0 5px; padding: 2px 13px; background: #f6e6cecf; border-radius: 3px;
+}
+.place-setting { position: relative; align-self: center; width: 100%; display: grid; justify-items: center; isolation: isolate; }
+.ceramic-plate {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  width: min(71%,280px); aspect-ratio: 1.035; margin: 14px 0;
+  border-radius: 50%; border: 2px solid #afaa91;
+  background: radial-gradient(ellipse at 39% 30%,#fffdf3 0 42%,#f5f0de 56%,#dcd8bf 61%,#faf9ea 65%,#f3f0de 74%,#d6d3be 90%);
+  box-shadow: inset 2px 3px 3px #fffff6, inset -2px -3px 5px #b9b49a8c, 2px 7px 6px #6949283a, 4px 14px 16px #69492826;
+}
+.ceramic-plate::before, .ceramic-plate::after {
+  content: ""; position: absolute; border-radius: 50%; pointer-events: none; z-index: -1;
+}
+.ceramic-plate::before { inset: 3.2%; border: 1px solid #9baf94; }
+.ceramic-plate::after { inset: 5.2%; border: 1px dotted #8fa184; opacity: .76; }
+.diary-fork, .diary-spoon {
+  position: absolute; z-index: -1; top: 49%; width: 12px; height: 36%;
+  max-height: 110px; border: 1px solid #9b713f; border-radius: 45% 45% 40% 40%;
+  background: linear-gradient(92deg,#ce9a55,#edd09e 40%,#d9af77 65%,#b88b55);
+  box-shadow: 2px 3px 3px #79562b33;
+}
+.diary-fork { left: 8.7%; transform: translate(-50%,-18%) rotate(-8deg); }
+.diary-spoon { right: 8%; transform: translate(50%,-19%) rotate(8deg); }
+.diary-spoon::before {
+  content: ""; position: absolute; left: 50%; top: 2px; transform: translate(-50%,-90%); width: 32px; height: 47px;
+  border-radius: 52% 52% 48% 48%; border: 1px solid #a17b4c;
+  background: radial-gradient(ellipse at 66% 66%,#e7c698 13%,#c49861 63%,#efd4a7 78%);
+}
+.diary-fork::before {
+  content: ""; position: absolute; left: 50%; top: 4px; transform: translate(-50%,-90%); width: 26px; height: 43px;
+  background: linear-gradient(90deg,#bb8b55,#e3bd86 46%,#bd905c);
+  clip-path: polygon(0 0,12% 0,18% 44%,25% 44%,28% 0,38% 0,43% 44%,51% 44%,55% 0,65% 0,70% 44%,78% 44%,84% 0,96% 0,100% 52%,89% 73%,63% 86%,60% 100%,39% 100%,36% 86%,11% 74%,2% 53%);
+}
+.plate-studio #selectedFoods:not([hidden]) {
+  position: absolute; inset: 16% 16.5%; display: grid; justify-content: center;
+  align-content: safe center; justify-items: center; grid-template-columns: minmax(0,1fr);
+  margin: 0; padding: 3px; border-radius: 8px; gap: 2px;
+  background: transparent; scrollbar-width: thin; overflow: auto; overscroll-behavior: contain;
+}
+.plate-studio #selectedFoods[data-layout="pair"], .plate-studio #selectedFoods[data-layout="many"] {
+  grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center;
+}
+.plate-studio #selectedFoods[data-count="3"] button:last-child { grid-column: 1/-1; width: 53%; }
+.plate-studio #selectedFoods button {
+  display: grid; place-items: center; align-content: center; position: relative;
+  min-width: 0; width: 100%; padding: 0; min-height: 44px; margin: 0;
+  border: none; background: transparent; color: #344f39; border-radius: 10px; line-height: 1.2;
+}
+.plate-studio #selectedFoods .fill-plate {
+  font-size: 14px; font-weight: 650; gap: 7px; min-height: 80px; color: #526c4b;
+}
+.plate-studio #selectedFoods .fill-plate span {
+  display: grid; place-items: center;
+  width: 42px; height: 42px; font-size: 26px; font-weight: 400; color: #536e48;
+  background: #e7ecda; border: 1px solid #afbd9f; border-radius: 50%;
+}
+.plate-studio .plated-art { display: block; width: 90%; max-width: 100px; height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+.plate-studio [data-layout="many"] .plated-art { max-width: 63px; width: 83%; }
+.plate-studio img.plated-art, .plate-studio img.pantry-art {
+  mask-image: radial-gradient(ellipse closest-side, #000 60%, #000f 70%, #000a 86%, transparent 100%);
+}
+.plate-studio #selectedFoods .plated-name {
+  font-size: 12px; color: #3e503a; max-width: 100%; overflow-wrap: anywhere; line-height: 1.25;
+}
+.plate-studio #selectedFoods .plate-remove {
+  position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 17px; height: 17px;
+  border-radius: 50%; background: #ece9d8; color: #465b3d; font-size: 12px;
+}
+.plate-caption { background: #faedd6ed; border: 1px solid #c6ad88; border-radius: 5px; padding: 4px 12px; font-size: 12px; }
+.ingredient-pantry { min-width: 0; padding: clamp(15px, 2vw, 26px); }
+.pantry-heading { gap: 9px; margin-bottom: 11px; }
+.pantry-heading h2, .meal-observation > h2 { font-size: 20px; color: #2e4c37; margin: 0; }
+.pantry-heading > span { color: #6c7465; font-size: 12px; }
+.ingredient-pantry #foodSearch {
+  width: 100%; min-width: 0; min-height: 43px; padding: 8px 9px 8px 38px; line-height: 1.35;
+  border: 1px solid #cbd2c2; border-radius: 9px; background: white;
+}
+.plate-studio #foodChips {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin: 12px 0 0;
+}
+.plate-studio #foodChips button {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; gap: 2px;
+  min-height: 84px; min-width: 0; padding: 5px; font-size: 12px; line-height: 1.25;
+  border: 1px solid #e4dfcf; border-radius: 12px; background: #f8f5e9; color: #344330;
+}
+.plate-studio #foodChips .pantry-art {
+  display: block; width: min(92%, 60px); height: auto; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply;
+}
+.plate-studio #foodChips .pantry-name {
+  text-align: center; font-size: 12px; min-height: 1.25em; font-weight: 600; overflow-wrap: anywhere;
+}
+.plate-studio #foodChips button.picked { border-color: #789768; background: #eaf0df; }
+.plate-studio #foodChips button[data-foodpick].picked::after {
+  content: "✓"; position: absolute; top: 3px; right: 4px; color: #fff; background: #58794d;
+  border-radius: 50%; width: 15px; height: 15px; font-size: 10px; line-height: 15px;
+}
+.plate-studio #foodChips [data-action="quick-custom"] {
+  grid-column: 1/-1; min-height: 44px; color: white;
+}
+.plate-studio .diary-custom-art {
+  display: inline-grid !important; place-items: center; color: #65734e; font-size: 20px;
+}
+.diary-custom-art .ic { width: 60%; height: 60%; max-width: 26px; max-height: 26px; }
+.diary-after { display: grid; grid-template-columns: minmax(0,1.23fr) minmax(0,1fr); align-items: start; gap: 18px; margin-top: 20px; }
+.meal-observation, .diary-recap { min-width: 0; }
+.meal-observation { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: clamp(17px,2.3vw,28px); }
+.meal-observation > h2 { gap: 8px; }
+.meal-observation .field { margin-block: 15px; }
+.meal-observation .diary-submit { margin-top: 18px; align-items: center; justify-content: space-between; }
+.meal-save-summary { font-size: 13px; color: var(--journal-muted); }
+.diary-recap .diary-calendar { padding: 16px; }
+.diary-recap .diary-calendar .datestrip button { flex-basis: 45px; }
+.diary-recap .diary-history { margin: 0; }
+.diary-recap .entry .ef { gap: 4px 7px; }
+.record-ingredient { display: inline-flex; align-items: center; gap: 3px; }
+.record-art { width: 27px; height: 27px; object-fit: contain; }
+@media (hover:hover) {
+  .plate-studio #foodChips [data-foodpick]:hover { background: #f2eedb; border-color: #a9af94; }
+  .plate-studio #selectedFoods [data-action="unpick-food"]:hover, .plate-studio #selectedFoods .fill-plate:hover { background: #c6d2ab36; }
+}
+@media (max-width: 1100px) and (min-width: 741px) {
+  .plate-workspace { grid-template-columns: minmax(0,.94fr) minmax(0,1fr); }
+  .ingredient-pantry { padding: 15px; }
+  .plate-studio #foodChips { gap: 5px; }
+}
+@media (max-width: 740px) {
+  .studio-toolbar { gap: 5px 10px; margin-bottom: 9px; }
+  .studio-toolbar #mealChips { gap: 0; padding: 2px; }
+  .studio-toolbar #mealChips button { min-height: 44px; padding-inline: 7px; }
+  .studio-date button, .ingredient-pantry #foodSearch { min-height: 44px; }
+  .studio-date { margin-left: auto; }
+  .plate-workspace, .diary-after { grid-template-columns: minmax(0,1fr); }
+  .plate-scene { grid-template-rows: auto auto auto; padding: 13px 12px 12px; }
+  .plate-scene h2 { margin: 0; font-size: 22px; }
+  .ceramic-plate { width: min(57%, 208px); margin: 6px 0 8px; }
+  .place-setting { max-width: 375px; }
+  .diary-fork { left: 17%; } .diary-spoon { right: 16%; }
+  .plate-caption { font-size: 11px; padding-block: 3px; }
+  .plate-studio #selectedFoods .plated-name { font-size: 10px; }
+  .plate-studio [data-layout="many"] .plated-art { max-width: 43px; }
+  .plate-studio .plated-art { max-width: 70px; }
+  .plate-studio .ingredient-pantry { padding: 16px 13px 10px; }
+  .plate-studio #foodChips button { min-height: 79px; padding-inline: 3px; }
+  .plate-studio #foodChips .pantry-art { width: min(92%,50px); }
+  .plate-studio #foodChips .pantry-name { font-size: 11.5px; }
+  .diary-after { margin-top: 13px; gap: 13px; }
+  .meal-observation .diary-submit button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .studio-toolbar #mealChips button { font-size: 12px; gap: 2px; }
+  .ceramic-plate { width: 60%; }
+  .diary-fork { left: 14%; } .diary-spoon { right: 13%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plate-studio #foodChips button { transition: border-color .12s, background-color .12s; }
+  .plate-studio #selectedFoods .plated-art { animation: set-on-plate .22s ease-out both; }
+  @keyframes set-on-plate { from { opacity: .45; transform: translateY(-4px) scale(.93); } to { opacity: 1; transform: none; } }
+}
