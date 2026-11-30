@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "name": "宝宝辅食小助手 · 证据台账 (Citation Ledger)",
+    "version": "v0.1.0",
+    "compiled": "2026-11-14",
+    "verification_levels": {
+      "L1": "溯源完整性：每条事实有可打开的来源标识（DOI/URL/标准号）",
+      "L2": "交叉一致性：数字在≥2个独立来源间一致，或来自一篇原文摘要",
+      "L3": "临床复核：注册营养师/儿科医生逐条签字后，方可把 review_required 条目转为 ready"
+    },
+    "status_enum": {
+      "ready": "已通过 L1+L2，可被应用展示",
+      "review_required": "已通过 L1，等待 L3 人工复核；应用端默认隐藏或仅作引用展示",
+      "draft": "单一二手来源，等待补一手来源",
+      "excluded": "禁止展示/禁止入库值，直到来源补齐"
+    }
+  },
+  "sources": [
+    {
+      "id": "leap-nejm2015",
+      "title": "Randomized trial of peanut consumption in infants at risk for peanut allergy (LEAP)",
+      "authors": "Du Toit G, Roberts G, Sayre PH, et al.",
+      "org": "N Engl J Med 2015;372(9):803-13",
+      "year": 2015,
+      "uri": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25705822&resultType=core&format=json",
+      "doi": "10.1056/NEJMoa1414850",
+      "pmid": "25705822",
+      "access": "europe-pmc-abstract (2026-11-14 机器读取)",
+      "type": "rct_primary",
+      "tier": "primary"
+    },
+    {
+      "id": "leap-on-nejm2016",
+      "title": "Effect of Avoidance on Peanut Allergy after Early Peanut Consumption (LEAP-On)",
+      "authors": "Du Toit G, et al.",
+      "org": "N Engl J Med 2016;374(15):1435-43",
+      "year": 2016,
+      "uri": "https://pubmed.ncbi.nlm.nih.gov/26942922/",
+      "doi": "10.1056/NEJMoa1514209",
+      "pmid": "26942922",
+      "access": "pmc 开放全文（未逐字核对，待L3）",
+      "type": "rct_primary",
+      "tier": "primary"
+    },
+    {
+      "id": "leap-trio-nejm-evidence-2024",
+      "title": "Follow-up to Adolescence after Early Peanut Introduction for Allergy Prevention (LEAP-Trio)",
+      "org": "NEJM Evidence, 2024-05-28",
+      "year": 2024,
+      "uri": "https://www.nih.gov/news-events/nih-research-matters/providing-lasting-protection-peanut-allergy",
+      "access": "NIH 官方新闻稿",
+      "type": "rct_followup",
+      "tier": "secondary"
+    },
+    {
+      "id": "eat-nejm2016",
+      "title": "Randomized Trial of Introduction of Allergenic Foods in Breast-Fed Infants (EAT)",
+      "authors": "Perkin MR, Logan K, Tseng A, et al.",
+      "org": "N Engl J Med 2016;374(18):1733-43",
+      "year": 2016,
+      "uri": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1056/NEJMoa1514210&resultType=core&format=json",
+      "doi": "10.1056/NEJMoa1514210",
+      "access": "europe-pmc-abstract (2026-11-14 机器读取)",
+      "type": "rct_primary",
+      "tier": "primary"
+    },
+    {
+      "id": "petit-lancet2017",
+      "title": "Two-step egg introduction for prevention of egg allergy in high-risk infants with eczema (PETIT)",
+      "authors": "Natsume O, et al.",
+      "org": "Lancet 2017;389(10066):276-86",
+      "year": 2017,
+      "uri": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:27939035&resultType=core&format=json",
+      "doi": "10.1016/S0140-6736(16)31418-0",
+      "pmid": "27939035",
+      "access": "europe-pmc-abstract + 期刊页面FINDINGS字段（2026-11-14）",
+      "type": "rct_primary",
+      "tier": "primary"
+    },
+    {
+      "id": "preventadall-lancet2022",
+      "title": "Early food intervention and skin emollients to prevent food allergy in young children (PreventADALL)",
+      "authors": "Skjerven HO, et al.",
+      "org": "Lancet 2022;399:2398-2411",
+      "year": 2022,
+      "uri": "https://case.cdn.medlive.cn/ped/info-progress/show-190053_211.html",
+      "access": "医学媒体转述（待L3核对原文）",
+      "type": "rct_primary",
+      "tier": "secondary"
+    },
+    {
+      "id": "preggnut-nejm2026",
+      "title": "Trial of a Maternal Diet Rich in Eggs and Peanuts to Reduce Infant Allergy (PrEggNut)",
+      "org": "N Engl J Med 2026",
+      "year": 2026,
+      "uri": "https://www.yixue.com/n/4036.html",
+      "doi": "10.1056/NEJMoa2605659",
+      "access": "医学媒体转述（待L3核对原文）",
+      "type": "rct_primary",
+      "tier": "secondary"
+    },
+    {
+      "id": "jamaped-2023-meta",
+      "title": "Timing of Allergenic Food Introduction and Risk of IgE-Mediated Food Allergy: Systematic Review and Meta-analysis",
+      "authors": "Scarpone R, Kimkool P, Ierodiakonou D, Leonardi-Bee J, Garcia-Larsen V, Perkin MR, Boyle RJ",
+      "org": "JAMA Pediatr 2023;177(5):489-497",
+      "year": 2023,
+      "uri": "https://scholar.cnki.net/home/search?sw-input=Scarpone",
+      "access": "摘要（CNKI scholar）+ 媒体转述；RR值待原文复核",
+      "type": "systematic_review",
+      "tier": "secondary"
+    },
+    {
+      "id": "cn-dg-2022-guide",
+      "title": "中国居民膳食指南(2022) · 7-24月龄婴幼儿喂养指南（六准则）",
+      "org": "中国营养学会 / 人民卫生出版社",
+      "year": 2022,
+      "uri": "https://m.sohu.com/a/1090488017_121123735/",
+      "access": "官方发布会内容转载两处互证（2026-11-14）；最终以出版物原文复核(L3)",
+      "type": "guideline",
+      "tier": "secondary"
+    },
+    {
+      "id": "cnsoc-official",
+      "title": "中国营养学会官网：7~24月龄的婴幼儿喂养，需要注意这6点！",
+      "org": "中国营养学会（全民营养周）",
+      "year": 2022,
+      "uri": "http://cnsoc.org/knowledge/131910200.html",
+      "access": "官网页面（2026-11-14检索确认存在）",
+      "type": "guideline",
+      "tier": "primary"
+    },
+    {
+      "id": "who-2023-cf-guideline",
+      "title": "WHO Guideline for complementary feeding of infants and young children 6-23 months of age",
+      "org": "World Health Organization",
+      "year": 2023,
+      "uri": "https://www.who.int/publications/i/item/9789240081864",
+      "isbn": "978-92-4-008186-4",
+      "access": "官方页 + 开放PDF（2026-11-14）",
+      "type": "guideline",
+      "tier": "primary"
+    },
+    {
+      "id": "niaid-2017-addendum",
+      "title": "Addendum Guidelines for the Prevention of Peanut Allergy in the United States",
+      "authors": "Togias A, Cooper SF, et al.",
+      "org": "Ann Allergy Asthma Immunol / J Allergy Clin Immunol, 2017",
+      "year": 2017,
+      "uri": "https://www.niaid.nih.gov/sites/default/files/addendum-peanut-allergy-prevention-guidelines.pdf",
+      "access": "官方PDF存在但机器抓取被拒(403)，三条指南要点为媒体转述 —— 待人工下载",
+      "type": "guideline",
+      "tier": "secondary"
+    },
+    {
+      "id": "esphan-2017-cf",
+      "title": "Complementary Feeding: A Position Paper by ESPGHAN (2017)",
+      "org": "J Pediatr Gastroenterol Nutr 2017",
+      "year": 2017,
+      "uri": "https://pubmed.ncbi.nlm.nih.gov/28027215/",
+      "access": "订阅墙。未获取。",
+      "type": "guideline",
+      "tier": "unavailable"
+    },
+    {
+      "id": "aap-cf-report",
+      "title": "AAP Complementary Feeding 相关临床报告/政策声明",
+      "org": "American Academy of Pediatrics, Pediatrics",
+      "year": null,
+      "uri": null,
+      "access": "未定版。待人工定位准确引文。",
+      "type": "guideline",
+      "tier": "unavailable"
+    },
+    {
+      "id": "who-unicef-iycf-2003",
+      "title": "Global Strategy for Infant and Young Child Feeding",
+      "org": "WHO/UNICEF",
+      "year": 2003,
+      "uri": "https://www.who.int/publications/i/item/9241562218",
+      "access": "开放PDF存在，未抓取。",
+      "type": "guideline",
+      "tier": "unavailable"
+    },
+    {
+      "id": "fdc-api",
+      "title": "USDA FoodData Central (API)",
+      "org": "U.S. Department of Agriculture",
+      "year": 2026,
+      "uri": "https://api.nal.usda.gov/fdc/v1/foods/search?api_key=DEMO_KEY&query=spinach",
+      "access": "api_key=DEMO_KEY 实测 2026-11-14（机器读取）",
+      "type": "database",
+      "tier": "primary"
+    },
+    {
+      "id": "china-fct-6",
+      "title": "中国食物成分表（第6版）",
+      "authors": "杨月欣 主编",
+      "org": "中国疾控中心营养与健康所 / 北京大学医学出版社",
+      "year": 2018,
+      "uri": null,
+      "access": "纸质出版物，无官方免费全文。待购买录入。",
+      "type": "database",
+      "tier": "unavailable"
+    },
+    {
+      "id": "who-lms",
+      "title": "WHO Child Growth Standards (2006) · LMS 参数表",
+      "org": "WHO",
+      "year": 2006,
+      "uri": "https://www.who.int/tools/child-growth-standards/standards",
+      "access": "官方下载页确认；数值表待机器下载",
+      "type": "database",
+      "tier": "primary"
+    },
+    {
+      "id": "ws-t-423-2022",
+      "title": "中华人民共和国卫生行业标准 WS/T 423-2022《7岁以下儿童生长标准》",
+      "org": "国家卫生健康委员会；起草：首都儿科研究所 等",
+      "year": 2022,
+      "uri": "https://www.nhc.gov.cn/",
+      "access": "2022-09-19发布，2023-03-01实施，代替WS/T 423-2013；数值表PDF待人工下载",
+      "type": "standard",
+      "tier": "primary"
+    },
+    {
+      "id": "gb10769-2010",
+      "title": "GB 10769《食品安全国家标准 婴幼儿谷类辅助食品》",
+      "org": "国家卫生健康委员会/市场监管总局",
+      "year": 2010,
+      "uri": "https://qms.foodmate.net/news/show.php?itemid=174473",
+      "access": "锌0.17-0.46mg/100kJ、钠≤24.0mg/100kJ 来自市监总局抽检通报(官方口径)；注意已见GB 10769-2025文本流传，现行版需以 openstd.samr.gov.cn 确认",
+      "type": "standard",
+      "tier": "secondary"
+    },
+    {
+      "id": "gb22570",
+      "title": "GB 22570《食品安全国家标准 辅食营养补充品》",
+      "org": "国家卫生健康委员会",
+      "year": null,
+      "uri": "https://openstd.samr.gov.cn/",
+      "access": "未获取。待确认现行版与指标。",
+      "type": "standard",
+      "tier": "unavailable"
+    },
+    {
+      "id": "allergen-org",
+      "title": "WHO/IUIS Allergen Nomenclature Sub-Committee 官方数据库",
+      "org": "WHO / IUIS",
+      "year": 2026,
+      "uri": "https://www.allergen.org/",
+      "access": "官方站点确认（命名规则：种属缩写+数字）",
+      "type": "registry",
+      "tier": "primary"
+    },
+    {
+      "id": "allergenonline",
+      "title": "AllergenOnline (FARRP Allergen Database)",
+      "org": "University of Nebraska-Lincoln",
+      "year": 2016,
+      "uri": "https://www.allergenonline.org/",
+      "access": "v16: 1956序列/778分类蛋白组（论文：Mol Nutr Food Res 2016）",
+      "type": "registry",
+      "tier": "primary"
+    },
+    {
+      "id": "nutrients-2024-treenut-review",
+      "title": "Tree Nut Allergy in Children—What Do We Know?—A Review",
+      "org": "Nutrients 2024;16(23):3978",
+      "year": 2024,
+      "uri": "https://www.mdpi.com/2072-6643/16/23/3978",
+      "access": "开放全文；核桃-碧根果50-100%、开心果-腰果90-100%",
+      "type": "review",
+      "tier": "primary"
+    },
+    {
+      "id": "sciencedirect-treenut-andorf",
+      "title": "Tree Nut overview（含 Andorf 2017 DBPCFC 交叉数据）",
+      "org": "ScienceDirect Topics",
+      "year": 2017,
+      "uri": "https://www.sciencedirect.com/topics/food-science/tree-nut",
+      "access": "开心果原发100%对腰果反应；腰果原发91%对开心果反应",
+      "type": "review",
+      "tier": "secondary"
+    },
+    {
+      "id": "pmc11764718-crustacean",
+      "title": "Recent Advances of Processing and Detection Techniques on Crustacean allergens（综述）",
+      "org": "PMC / 期刊",
+      "year": 2025,
+      "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11764718/",
+      "access": "甲壳类高交叉；美国甲壳类过敏患病率约1.3%，虾为首要触发",
+      "type": "review",
+      "tier": "primary"
+    },
+    {
+      "id": "china-ed-choking",
+      "title": "中国儿童气道异物急诊临床数据（浙大儿院/北京儿童医院公开报道）",
+      "org": "医院公开报道 / 媒体",
+      "year": 2025,
+      "uri": "https://m.sohu.com/a/1014690925_121912641/",
+      "access": "坚果类约占气道异物80%；北京儿童医院每年约600例，0-3岁占90%+",
+      "type": "report",
+      "tier": "secondary"
+    },
+    {
+      "id": "us-choking-aap-cdc",
+      "title": "美国食物窒息统计与 AAP/CDC 高危食物清单（汇编页）",
+      "org": "AAP / CDC / Nationwide Children's Hospital",
+      "year": 2026,
+      "uri": "https://www.google.com/goto?url=CAES0QEBxCJF148ReYfO-Rq-nO5e8E1TsXR64vJ99MFSxjgUZlDpidJJQUMjTQm2Upa5tT4E_-L437bPo9UpoSGg6yBAqiudQqZZHrJXECKhnMbR4JJvc1vgnymfF5hnMXkispOgkZun3LPyBVoU8iMJEI4AQhVBW1MIujwpzMx7xuLFtmmhaEcwQ4FKf28t7EZZgkFfod81bw7KLzg2Ht-tKr-1-PZJpiSABQw6eArp1sSCQB_hCIwzPGWlfg_VRoqc2oXO6ViVSO4DjAPXi7GjdsWCsQ",
+      "access": "汇编页转述：美国每年>12,000名儿童因食物窒息急诊(2001-2009)；切块≤1/2英寸；热狗纵向四分之一",
+      "type": "report",
+      "tier": "secondary"
+    },
+    {
+      "id": "moa-price-system",
+      "title": "农业农村部：数据频道 / 重点农产品市场信息平台 / 全国农产品批发市场价格信息系统",
+      "org": "农业农村部",
+      "year": 2026,
+      "uri": "http://zdscxx.moa.gov.cn:8080/nyb/pc/index.jsp",
+      "access": "入口确认（含 https://pfsc.agri.cn/#/indexPage 与 https://ncpscxx.moa.gov.cn/#/indexPage）；1995年建网，2005年起每日发布批发价格指数",
+      "type": "database",
+      "tier": "primary"
+    },
+    {
+      "id": "g6pd-consensus",
+      "title": "葡萄糖-6-磷酸脱氢酶缺乏症新生儿筛查、诊断和治疗专家共识（转述）",
+      "org": "待定位准确期刊出处",
+      "year": null,
+      "uri": "https://www.fybj.net/popularize_hot/2024/lejnKRej.html",
+      "access": "科普转述：X连锁不完全显性；中国南方高发；禁食新鲜蚕豆及制品",
+      "type": "guideline",
+      "tier": "secondary"
+    },
+    {
+      "id": "sc-rural-info-net",
+      "title": "四川农村信息网·四川主要农产品价格行情分析（季度，含应季蔬菜上市描述）",
+      "authors": "四川农村信息网监测统计",
+      "org": "四川农村信息网",
+      "year": 2024,
+      "uri": "https://www.scnjw.com/detail-pages/article/2024-00167/",
+      "access": "web 检索（2026-11-14）",
+      "type": "monitoring_report",
+      "tier": "secondary"
+    },
+    {
+      "id": "cd-seasonal-table",
+      "title": "成都各季节本地蔬菜与水果时蔬表",
+      "authors": "",
+      "org": "meiweisichuan（成都本地饮食资料）",
+      "year": 2025,
+      "uri": "https://meiweisichuan.me/cn/gourmet/shishu/shishu_cn.html",
+      "access": "web 检索（2026-11-14）",
+      "type": "local_table",
+      "tier": "secondary"
+    },
+    {
+      "id": "owner-menu-2026-11",
+      "title": "业主提供的专业辅食菜单（10月龄两周示例，含克数/做法/排敏观察）",
+      "authors": "业主转述的专业指导",
+      "org": "owner-provided",
+      "year": 2026,
+      "uri": "对话记录 2026-11-14",
+      "access": "业主于对话中提供（2026-11-14）",
+      "type": "owner_provided",
+      "tier": "secondary"
+    },
+    {
+      "id": "cn-dg-2022-table-repro",
+      "title": "中国居民膳食指南(2022) 7~24月龄各类食物每日参考摄入量表（官方/政府转载复现）",
+      "authors": "中国营养学会",
+      "org": "东莞市生态环境局转载 / 天津市市场监管委科普 / 中国7-24月龄平衡膳食宝塔",
+      "year": 2022,
+      "uri": "http://dghb.dg.gov.cn/zsjg/dzsjbyfkzzx/ztzl/yyeyyzl/yyeyyzl/post_3962817.html",
+      "access": "web 检索三源一致（2026-11-14）",
+      "type": "guideline_table",
+      "tier": "secondary"
+    },
+    {
+      "id": "ws-t-678-2020",
+      "title": "WS/T 678-2020 婴幼儿辅食添加营养指南（卫生行业标准）",
+      "authors": "国家卫生健康委",
+      "org": "国家卫生健康委",
+      "year": 2020,
+      "uri": "https://ebook.chinabuilding.com.cn/zbooklib/bookpdf/probation?SiteID=1&bookID=138192",
+      "access": "业主提供PDF原件（文本层缺失）+ 出版社ebook预览逐条核对（2026-11-14）",
+      "type": "industry_standard",
+      "tier": "primary"
+    },
+    {
+      "id": "nhc-feeding-assessment-2024",
+      "title": "婴幼儿营养喂养评估服务指南（试行）（国卫办妇幼函〔2024〕452号）",
+      "authors": "国家卫生健康委办公厅",
+      "org": "国家卫生健康委办公厅",
+      "year": 2024,
+      "uri": "业主提供政府网转载逐字全文md",
+      "access": "业主提供（2026-11-14）",
+      "type": "official_guideline",
+      "tier": "primary"
+    },
+    {
+      "id": "aap-honey-2018",
+      "title": "AAP 儿童咳嗽管理建议(2018)：1岁以上方可用蜂蜜辅助缓解咳嗽；1岁内因婴儿肉毒中毒风险列为禁用",
+      "authors": "American Academy of Pediatrics",
+      "org": "AAP",
+      "year": 2018,
+      "uri": "经多家医疗科普转载核对（mama.cn / pingguolv / 博禾医生，2026-11-14）",
+      "access": "web 检索多源一致（2026-11-14）",
+      "type": "guideline",
+      "tier": "secondary"
+    },
+    {
+      "id": "cfsa-mercury-2026",
+      "title": "国家食品安全风险评估中心·关于人群食用深海鱼类的消费提示（2026-10-05）",
+      "authors": "国家食品安全风险评估中心",
+      "org": "国家食品安全风险评估中心",
+      "year": 2026,
+      "uri": "https://m.fznews.com.cn/gngj/20261005/M63NX2SAD8.shtml",
+      "access": "web 检索（2026-11-14）",
+      "type": "official_notice",
+      "tier": "primary"
+    },
+    {
+      "id": "fda-epa-fish-mercury",
+      "title": "FDA/EPA 儿童与孕哺期鱼类汞含量三级分类建议（避免食用：鲨鱼/剑鱼/大眼金枪鱼等）",
+      "authors": "US FDA & US EPA",
+      "org": "FDA/EPA",
+      "year": 2024,
+      "uri": "https://www.fda.gov/food/people-risk-foodborne-illness/advice-about-eating-fish",
+      "access": "web 检索核对（2026-11-14）",
+      "type": "official_advice",
+      "tier": "primary"
+    }
+  ]
+}
