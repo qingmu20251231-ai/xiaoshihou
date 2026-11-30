@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "name": "窒息风险形态（与过敏风险分离的独立红线）",
+    "version": "v0.1.0",
+    "rule": "choking 字段在任何时候不与 allergen 字段合并展示"
+  },
+  "shapes": [
+    {
+      "id": "round_slippery",
+      "name_cn": "圆滑型（直径≈幼儿气道）",
+      "items": ["整粒葡萄", "樱桃番茄", "樱桃", "桂圆", "荔枝"],
+      "prep": "去核后纵向切四瓣",
+      "status": "ready",
+      "citations": ["us-choking-aap-cdc", "china-ed-choking"]
+    },
+    {
+      "id": "elastic_adhesive",
+      "name_cn": "弹黏型（完全性堵塞）",
+      "items": ["果冻", "QQ糖/软糖", "棉花糖", "迷你杯装蒟蒻"],
+      "prep": "3岁内不给",
+      "status": "ready",
+      "citations": ["cn-dg-2022-guide", "china-ed-choking"]
+    },
+    {
+      "id": "soft_sticky",
+      "name_cn": "软糯黏着型",
+      "items": ["汤圆", "年糕", "糍粑", "粽子"],
+      "prep": "3岁内不给或极小口+全程看护",
+      "status": "draft",
+      "citations": ["china-ed-choking"]
+    },
+    {
+      "id": "hard_granular_whole",
+      "name_cn": "硬颗粒整粒型",
+      "items": ["整粒坚果", "整粒花生", "瓜子", "黄豆", "玉米粒"],
+      "prep": "4岁内磨成碎末/制成无颗粒酱状再给",
+      "status": "ready",
+      "citations": ["cn-dg-2022-guide", "china-ed-choking", "us-choking-aap-cdc"]
+    },
+    {
+      "id": "hard_granular",
+      "name_cn": "硬质小粒型",
+      "items": ["爆米花", "硬糖"],
+      "prep": "不给，或换成软质替代",
+      "status": "ready",
+      "citations": ["us-choking-aap-cdc"]
+    },
+    {
+      "id": "round_slices",
+      "name_cn": "圆形长条切片型",
+      "items": ["火腿肠圆片", "鱼丸", "肉丸"],
+      "prep": "纵向切细条，不切圆片",
+      "status": "ready",
+      "citations": ["us-choking-aap-cdc", "china-ed-choking"]
+    },
+    {
+      "id": "thick_sticky_paste",
+      "name_cn": "浓稠酱一大勺",
+      "items": ["一大勺花生酱/坚果酱"],
+      "prep": "抹薄再给",
+      "status": "draft",
+      "citations": ["us-choking-aap-cdc"]
+    }
+  ],
+  "stats_evidence": {
+    "us_ed_visits_per_year": {"value": ">12000", "window": "2001-2009", "status": "ready", "citations": ["us-choking-aap-cdc"]},
+    "china_zju_nut_share": {"value": "约80%", "note": "浙大儿院：儿童气道异物中坚果类占比", "status": "draft", "citations": ["china-ed-choking"]},
+    "china_bch_cases_per_year": {"value": "约600例/年(2010-2013)", "note": "北京儿童医院气管异物；0-3岁占90%+", "status": "draft", "citations": ["china-ed-choking"]}
+  }
+}
