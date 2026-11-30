@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "name": "严格禁用清单（应用端红线渲染源）",
+    "version": "v0.1.0",
+    "rule": "仅 status=ready 的条目渲染；review_required 默认隐藏"
+  },
+  "items": [
+    {
+      "id": "fb-honey",
+      "name_cn": "蜂蜜及含蜂蜜制品",
+      "scope": "12月龄内",
+      "type": "toxin",
+      "reason": "肉毒杆菌芽孢→婴儿肉毒中毒，普通烹煮/冲泡无法灭活",
+      "status": "ready",
+      "citations": [
+        "aap-honey-2018"
+      ]
+    },
+    {
+      "id": "fb-mercury-fish",
+      "name_cn": "鲨鱼 / 剑鱼 / 旗鱼 / 大眼金枪鱼 / 方头鱼 / 银鳕鱼(南极犬牙鱼)",
+      "scope": "婴幼儿及孕哺期",
+      "type": "toxin",
+      "reason": "甲基汞沿食物链富集；\"儿童装银鳕鱼\"仅指去皮去刺形态，非婴幼儿标准",
+      "status": "ready",
+      "citations": [
+        "cfsa-mercury-2026",
+        "fda-epa-fish-mercury"
+      ]
+    },
+    {
+      "id": "fb-raw",
+      "name_cn": "生鱼 / 未煮熟的鱼肉蛋",
+      "scope": "婴幼儿",
+      "type": "infection",
+      "reason": "微生物与寄生虫风险",
+      "status": "ready",
+      "citations": [
+        "cfsa-mercury-2026"
+      ]
+    },
+    {
+      "id": "fb-salt-sugar",
+      "name_cn": "盐 / 糖 / 酱油等调味品",
+      "scope": "12月龄内",
+      "type": "metabolic",
+      "reason": "肾溶质负荷与重口味偏好塑造",
+      "status": "ready",
+      "citations": [
+        "cn-dg-2022-guide"
+      ]
+    },
+    {
+      "id": "fb-choking",
+      "name_cn": "整粒坚果 / 整粒葡萄 / 果冻 / 硬糖 / 爆米花 / 一勺浓稠花生酱",
+      "scope": "3~4岁内",
+      "type": "choking",
+      "reason": "窒息（与过敏无关的独立红线）",
+      "status": "ready",
+      "citations": [
+        "us-choking-aap-cdc",
+        "china-ed-choking"
+      ]
+    },
+    {
+      "id": "fb-cowmilk-main",
+      "name_cn": "鲜牛奶作主饮",
+      "scope": "12月龄内",
+      "type": "metabolic",
+      "reason": "铁缺乏与肾溶质负荷（条款号待 L3 定位后转 ready）",
+      "status": "review_required",
+      "citations": [
+        "cn-dg-2022-guide"
+      ]
+    }
+  ]
+}
