@@ -1,0 +1,92 @@
+/* The illustration, notes and action stay together as one page of the atlas. */
+.modal:has(.ingredient-sheet) {
+  width: min(650px, 94vw);
+  max-height: min(86dvh, 780px);
+  border-radius: 18px;
+  background: #fffcf4;
+}
+.modal:has(.ingredient-sheet) .modal-card {
+  padding: 0;
+  max-height: none;
+  overflow: visible;
+}
+.modal:has(.ingredient-sheet) .modal-x {
+  float: none;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  z-index: 2;
+  background: #fffcf5;
+  border: 1px solid #c5c9b9;
+  color: #3b4a3b;
+}
+.ingredient-sheet { display: flex; flex-direction: column; max-height: min(86dvh, 780px); }
+.ingredient-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.ingredient-cover {
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  background: #f0ecde;
+  border-bottom: 1px solid #d9d9c8;
+}
+.ingredient-portrait { min-height: 206px; position: relative; overflow: hidden; }
+.ingredient-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ingredient-title { padding: 38px 32px 20px 24px; align-self: center; min-width: 0; }
+.ingredient-kind { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #596744; }
+.ingredient-kind .ic { width: 16px; height: 16px; }
+#modalBody .ingredient-title h2 { display: block; margin: 8px 0 6px; font: 700 clamp(26px,3vw,38px)/1.2 "Songti SC","STSong","SimSun",serif; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.ingredient-age { color: #79532e; font-size: 14px; font-weight: 650; }
+.ingredient-title p { margin: 7px 0 0; color: #606752; font-size: 13px; }
+.ingredient-turner { display: inline-flex; align-items: center; gap: 5px; margin: 8px -5px -5px; font-size: 12px; color: #576650; font-variant-numeric: tabular-nums; }
+.ingredient-turner button { display: grid; place-items: center; width: 42px; height: 38px; border: none; border-radius: 6px; background: transparent; color: #385c42; font: 19px/1 system-ui,sans-serif; }
+.ingredient-turner button:disabled { opacity: .33; }
+.ingredient-body { padding: 20px clamp(16px,3vw,28px) 18px; }
+.ingredient-body h3 { display: flex; align-items: center; gap: 7px; font-size: 17px; margin: 0 0 7px; }
+.ingredient-body h3 .ic { width: 18px; height: 18px; color: #5b7550; }
+.ingredient-body p { margin: 4px 0 9px; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.ingredient-body .ingredient-note { margin: 6px 0; color: #58634f; font-size: 13px; }
+.method-label { display: inline-block; margin-right: 6px; font-size: 12px; color: #68724f; }
+.ingredient-body .ingredient-alert {
+  display: flex; gap: 9px; align-items: baseline; padding: 10px 12px; border-left: 3px solid #ad5e36;
+  background: #f6e6d8; color: #77432c; margin: 0 0 12px;
+}
+.ingredient-alert .ic { width: 16px; height: 16px; align-self: start; margin-top: 4px; }
+.ingredient-facts { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 15px 0 18px; padding: 11px 0; border-block: 1px solid #dedfce; }
+.ingredient-facts dt { font-size: 12px; color: #606953; }
+.ingredient-facts dd { margin: 2px 0 0; font-size: 15px; font-weight: 650; }
+.ingredient-facts dd small { color: #66725b; font-size: 12px; font-weight: 500; }
+.risk-ink { color: #a14930; }
+.ingredient-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.ingredient-controls .btn { min-height: 42px; }
+.ingredient-link { border: 0; min-height: 42px; padding: 5px 0; color: #536b48; background: transparent; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+.ingredient-observe { margin-bottom: 13px; }
+.ingredient-fold { border-top: 1px solid #dedfce; }
+.ingredient-fold summary { font-size: 14px; font-weight: 600; }
+.ingredient-fold summary small { margin-left: 6px; color: #68705e; font-weight: normal; }
+.ingredient-backfill { display: flex; align-items: flex-end; gap: 16px; border-top: 1px solid #dedfce; padding-top: 12px; }
+.ingredient-backfill label,.ingredient-footer small { display: block; font-size: 12px; color: #626e57; }
+.ingredient-backfill input { max-width: 100%; min-height: 40px; margin-top: 3px; border: 1px solid #c8cbbb; border-radius: 7px; padding: 5px 8px; background: var(--card); }
+.ingredient-footer { display: flex; align-items: center; justify-content: space-between; flex: none; gap: 8px; padding: 12px clamp(16px,3vw,28px); border-top: 1px solid #d1d6c5; background: #f0f2e7; }
+.ingredient-footer>div span { font-weight: 600; font-size: 14px; }
+.ingredient-footer>div { min-width: 0; overflow-wrap: anywhere; }
+.ingredient-footer .btn { flex-shrink: 0; gap: 8px; min-height: 44px; white-space: nowrap; }
+.small-study-header { display: flex; align-items: center; gap: 15px; margin: 2px 23px 15px 0; }
+.small-study-image { width: clamp(78px,18vw,104px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+#modalBody .small-study-header h2 { display: block; margin: 5px 0; font-size: 21px; overflow-wrap: anywhere; }
+@media (hover:hover) {
+  .ingredient-turner button:not(:disabled):hover, .ingredient-link:hover { background: #e6eadc; }
+}
+@media (max-width:650px) {
+  .modal:has(.ingredient-sheet) { width: 100%; max-width: none; max-height: 93dvh; border-radius: 18px 18px 0 0; }
+  .ingredient-sheet { max-height: 93dvh; }
+  .ingredient-portrait { min-height: 176px; }
+  .ingredient-title { padding: 32px 13px 11px 15px; }
+  .ingredient-turner button { width: 44px; height: 44px; }
+  .ingredient-body { padding-block: 14px; }
+  .ingredient-controls .btn,.ingredient-link { min-height: 44px; }
+  .ingredient-backfill input { font-size: 16px; }
+  .ingredient-footer { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .ingredient-footer .btn { padding-inline: 11px; }
+}
