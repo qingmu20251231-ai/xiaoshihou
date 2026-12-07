@@ -2,12 +2,12 @@
 /* 小食逅 — 前端（严格知识库版 + 故事书视觉） */
 let KB = { foods: [], rules: [], shapes: [], families: [], cross: [], seasonal: { region: '', months: {} }, reviewCount: 0, disclaimer: '' };
 let STATE = { baby: { name: '', birth: '' }, blacklist: [], whitelist: [], meals: [], trials: [], planAdjust: { seeds: {}, skip: {}, week: 0 } };
-const APP_VERSION = '3.0.0';
-let AI = { configured: false, model: '' };
+const APP_VERSION = 'ali4.0.1';
+let AI = { configured: false, model: '', visionModel: '' };
 const UI = {
   tab: 'home', seed: 1, diaryDate: todayStr(),
   kbSub: 'map', kbMonth: new Date().getMonth() + 1, kbQuery: '', mapFilter: 'all', listening: false,
-  chat: [], form: { meal: 'lunch', foods: [], reaction: 'ok', amount: '', note: '' }
+  chat: [], form: { meal: 'lunch', foods: [], reaction: 'ok', amount: '', note: '' }, vision: null
 };
 
 const REACTIONS = [
@@ -629,7 +629,8 @@ function renderDiary() {
   const currentMeal = MEALS.find(m => m.k === UI.form.meal) || MEALS[1];
   let h = '<div class="diary-form plate-studio"><div class="studio-toolbar"><div class="chips" id="mealChips" role="group" aria-label="选择餐次">' + MEALS.map(m => '<button data-meal="' + m.k + '" aria-pressed="' + (UI.form.meal === m.k) + '" class="' + (UI.form.meal === m.k ? 'picked' : '') + '">' + ic(m.e) + ' ' + m.t + '</button>').join('') + '</div>' +
     '<div class="studio-date"><button data-action="choose-meal-date" aria-label="更改记录日期，当前' + dateLabel + '">' + ic('i-cal') + dateLabel + ' ▾</button>' +
-    (list.length ? '<button data-action="show-day-entries">查看记录（' + list.length + '）</button>' : '') + '</div></div>';
+    (list.length ? '<button data-action="show-day-entries">查看记录（' + list.length + '）</button>' : '') +
+    '<button class="photo-ledger" data-action="open-vision">' + ic('i-camera') + ' 拍照记账</button></div></div>';
   h += '<div id="mealRecommend"></div><div class="plate-workspace"><section class="plate-scene"><h2 id="plateTitle">' + currentMeal.t + '餐盘</h2>' +
     '<div class="place-setting"><span class="diary-fork" aria-hidden="true"></span><div class="ceramic-plate"><div id="selectedFoods" role="group" aria-label="盘中的食材"></div></div><span class="diary-spoon" aria-hidden="true"></span></div>' +
     '<div class="plate-caption"><span id="plateCaption" aria-live="polite"></span><button type="button" class="meal-insights-jump" id="jumpToNutrition" data-action="show-nutrition" hidden>查看本餐营养 ↓</button></div></section>';
@@ -1224,6 +1225,7 @@ function renderModelSettings() {
     '<p class="account-help">可选。连接兼容 OpenAI 的服务后，模型可结合本地资料回答。</p>' +
     '<div class="model-fields"><div class="field model-address"><label for="aiBase">服务地址</label><input id="aiBase" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://api.openai.com/v1" value="' + esc(AI.baseUrl || '') + '"></div>' +
     '<div class="field"><label for="aiModel">模型名称</label><input id="aiModel" autocomplete="off" spellcheck="false" placeholder="填写服务商提供的模型名" value="' + esc(AI.model || '') + '"></div>' +
+    '<div class="field"><label for="aiVisionModel">视觉模型 <small>拍照记账用</small></label><input id="aiVisionModel" autocomplete="off" spellcheck="false" placeholder="如 gpt-4o、qwen-vl-plus、glm-4v" value="' + esc(AI.visionModel || '') + '"></div>' +
     '<div class="field"><label for="aiKey">API 密钥</label><input id="aiKey" type="password" autocomplete="new-password" aria-describedby="apiKeyHint" placeholder="' + (AI.apiKeyMasked ? '留空保留原密钥' : '输入 API Key') + '" value="' + esc(AI.apiKeyMasked || '') + '"></div></div>' +
     '<p id="apiKeyHint" class="account-help">密钥保存在本应用服务器上。测试连接会先保存当前设置。</p>' +
     '<label class="ck model-option"><input type="checkbox" id="aiRequire"' + (AI.requireModel ? ' checked' : '') + '><span>仅使用模型回答 <small>开启后，模型不可用时停止作答。</small></span></label>' +
@@ -1235,7 +1237,7 @@ function renderDataSettings() {
   return '<section class="account-paper data-card"><header class="account-heading"><h2>' + ic('i-download') + ' 数据管理</h2></header>' +
     '<div class="export-list"><button data-action="export"><span><strong>导出全部记录</strong><small>JSON · 档案、日记与问答</small></span>' + ic('i-download') + '</button>' +
     '<button data-action="export-csv"><span><strong>导出辅食日记</strong><small>CSV · 可用表格软件打开</small></span>' + ic('i-download') + '</button></div>' +
-    '<div class="data-clean"><span>v' + APP_VERSION + esc(built) + '</span><button class="account-link subtle-action" data-action="reset">清空数据</button></div>' +
+    '<div class="data-clean"><span>' + APP_VERSION + esc(built) + '</span><button class="account-link subtle-action" data-action="reset">清空数据</button></div>' +
     '<p class="account-disclaimer">' + esc(KB.disclaimer) + '</p></section>';
 }
 
@@ -1353,6 +1355,206 @@ function customOpenModal(id) {
     ingredientFooter(f) + '</article>');
 }
 
+/* ---------- 拍照记账 ---------- */
+const VISION_REACTIONS = REACTIONS.concat([{ k: 'unrecorded', e: 'i-note', t: '未记录' }]);
+function visionState() {
+  if (!UI.vision) UI.vision = { images: [], hint: '', busy: false, error: '', result: null, rows: [] };
+  return UI.vision;
+}
+function visionRedraw() { const body = $('#modalBody'); if (body) body.innerHTML = renderVisionModal(); }
+
+function downscaleImage(file) {
+  return new Promise((resolve, reject) => {
+    if (!/^image\//.test(file.type || '')) { reject(new Error('不是图片')); return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 1400;
+        const scale = Math.min(1, max / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+        const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+        const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      } catch (e) { reject(e); } finally { URL.revokeObjectURL(url); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('图片读取失败')); };
+    img.src = url;
+  });
+}
+
+function visionNormalize(result) {
+  const ids = new Set(KB.foods.map(f => f.id));
+  const today = todayStr();
+  return (Array.isArray(result && result.entries) ? result.entries : []).slice(0, 20).map(e => {
+    const rawDate = String(e.date || '').trim();
+    const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate <= today;
+    const date = validDate ? rawDate : today;
+    const meal = MEALS.some(m => m.k === e.meal) ? e.meal : 'manual';
+    const reaction = VISION_REACTIONS.some(r => r.k === e.reaction) ? e.reaction : 'unrecorded';
+    const foods = (Array.isArray(e.foods) ? e.foods : []).slice(0, 12).map(f => {
+      const raw = String((f && f.raw) || '').slice(0, 40);
+      const id = f && ids.has(f.id) ? f.id : '';
+      return { raw, id, confidence: Number(f && f.confidence) || 0 };
+    }).filter(f => f.raw || f.id);
+    // 日期兜底：模型没给或给了无效/未来日期时，一律落在上传当天，绝不丢记录
+    const reasons = (Array.isArray(e.review_reasons) ? e.review_reasons : []).slice(0, 4).map(String);
+    if (!validDate) {
+      reasons.unshift('没有识别到有效日期，已按今天（' + today + '）记录，可改日期');
+    } else if (e.date_source === 'missing') {
+      reasons.push('照片未写日期，已按今天记录');
+    } else if (e.date_source === 'inferred') {
+      reasons.push('日期由部分信息推算，请核对');
+    }
+    return {
+      date, meal, reaction,
+      amount: String(e.amount || '').slice(0, 40),
+      note: String(e.note || '').slice(0, 200),
+      foods,
+      needs_review: !!e.needs_review || !validDate || e.date_source === 'missing' || e.date_source === 'inferred',
+      review_reasons: reasons.slice(0, 4)
+    };
+  }).sort((a, b) => a.date.localeCompare(b.date) ||
+    MEALS.findIndex(m => m.k === a.meal) - MEALS.findIndex(m => m.k === b.meal));
+}
+
+function visionRowHtml(row, i) {
+  const head = '<div class="vrow-head"><b>第 ' + (i + 1) + ' 条</b>' +
+    (row.needs_review ? ' <span class="sticker s-sky">需确认</span>' : '') +
+    (row.review_reasons.length ? ' <small class="sub">' + esc(row.review_reasons.join('；')) + '</small>' : '') + '</div>';
+  const foods = row.foods.map((f, j) => {
+    if (f.id) {
+      const low = f.confidence && f.confidence < 0.6 ? ' <span class="sticker s-med">?</span>' : '';
+      return '<label class="ck"><input type="checkbox" id="vFood' + i + '_' + j + '" checked><span>' + esc((foodById(f.id) || {}).n || f.id) + low + '</span></label>';
+    }
+    return '<div class="vunknown"><span class="sticker s-med">「' + esc(f.raw || '未识别') + '」没对上</span><select id="vFood' + i + '_' + j + '"><option value="">不记录</option>' +
+      KB.foods.map(x => '<option value="' + esc(x.id) + '">' + esc(x.n) + '</option>').join('') + '</select></div>';
+  }).join('');
+  return '<article class="vrow">' + head +
+    '<div class="vrow-grid">' +
+      '<div class="field"><label for="vDate' + i + '">日期</label><input type="date" id="vDate' + i + '" max="' + todayStr() + '" value="' + esc(row.date) + '"></div>' +
+      '<div class="field"><label for="vMeal' + i + '">餐次</label><select id="vMeal' + i + '">' +
+        MEALS.map(m => '<option value="' + m.k + '"' + (m.k === row.meal ? ' selected' : '') + '>' + m.t + '</option>').join('') + '</select></div>' +
+    '</div>' +
+    '<div class="vrow-grid">' +
+      '<div class="field"><label for="vAmt' + i + '">份量 <small>选填</small></label><input id="vAmt' + i + '" value="' + esc(row.amount) + '" placeholder="如半碗"></div>' +
+      '<div class="field"><label for="vRea' + i + '">反应</label><select id="vRea' + i + '">' +
+        VISION_REACTIONS.map(r => '<option value="' + r.k + '"' + (r.k === row.reaction ? ' selected' : '') + '>' + r.t + '</option>').join('') + '</select></div>' +
+    '</div>' +
+    '<div class="field"><label>食材</label><div class="vfoods">' + (foods || '<span class="sub">没有识别到食材</span>') + '</div></div>' +
+    '<div class="field"><label for="vNote' + i + '">备注 <small>选填</small></label><input id="vNote' + i + '" value="' + esc(row.note) + '"></div>' +
+    '</article>';
+}
+
+function renderVisionModal() {
+  const v = visionState();
+  let h = '<h2>' + ic('i-camera') + ' 拍照记账</h2>';
+  if (v.busy) {
+    return h + '<p class="sub">正在识别，通常需要 5–20 秒，请不要关闭。</p><div class="vision-wait" role="status" aria-label="识别中"></div>';
+  }
+  if (v.error) h += '<p class="warnbox" role="alert">' + esc(v.error) + '</p>';
+  if (!v.result) {
+    const noModel = !AI.visionModel;
+    h += '<p class="sub">拍下写好的日期和菜谱，识别后先给你核对，确认了才写进日记。</p>' +
+      (noModel ? '<p class="warnbox">还没有配置视觉模型。到「我的档案 → AI 模型配置」填一个能看图的模型（如 gpt-4o、qwen-vl-plus、glm-4v）。</p>' : '') +
+      (v.images.length ? '<div class="vision-thumbs">' + v.images.map((src, i) => '<img src="' + src + '" alt="第 ' + (i + 1) + ' 张待识别照片">').join('') + '</div>' : '') +
+      (v.images.length < 4
+        ? '<label class="vision-pick"><input type="file" accept="image/*" multiple data-vision-files><span>' + ic('i-camera') + ' 选择或拍摄照片</span><small>最多 4 张，自动压缩后上传</small></label>'
+        : '<p class="sub">已达 4 张上限。</p>') +
+      (v.images.length ? '<div class="btnrow"><button class="btn" data-action="vision-run">开始识别</button><button class="btn ghost" data-action="vision-clear-imgs">重选</button></div>' : '') +
+      '<div class="btnrow"><button class="btn ghost" data-action="vision-close">取消</button></div>';
+    return h;
+  }
+  const q = (v.result.questions || []).filter(Boolean);
+  const unread = (v.result.unreadable || []).filter(Boolean);
+  h += '<p class="sub">识别到 <b>' + v.rows.length + '</b> 条，核对无误后再写入。低置信度已标「?」。</p>';
+  if (q.length) h += '<p class="warnbox">' + q.map(esc).join('<br>') + '</p>';
+  if (unread.length) h += '<p class="sub">看不清的内容：' + unread.map(esc).join('；') + '</p>';
+  h += '<div class="vlist">' + v.rows.map(visionRowHtml).join('') + '</div>' +
+    '<div class="btnrow"><button class="btn" data-action="vision-confirm">确认写入 ' + v.rows.length + ' 条</button><button class="btn ghost" data-action="vision-back">重新识别</button></div>';
+  return h;
+}
+
+async function visionFiles(fileList) {
+  const v = visionState();
+  const room = 4 - v.images.length;
+  const files = Array.from(fileList || []).filter(f => /^image\//.test(f.type || '')).slice(0, Math.max(0, room));
+  if (!files.length) { v.error = '没有可用的图片（需 JPG/PNG/WebP）'; visionRedraw(); return; }
+  v.error = '';
+  for (const f of files) {
+    try { v.images.push(await downscaleImage(f)); }
+    catch (e) { v.error = '有图片读取失败，已跳过'; }
+  }
+  visionRedraw();
+}
+
+async function visionRun() {
+  const v = visionState();
+  if (!v.images.length) { toast('先选一张照片'); return; }
+  if (!AI.visionModel) { v.error = '还没有配置视觉模型'; visionRedraw(); return; }
+  v.hint = (($('#vHint') || {}).value || '').slice(0, 200);
+  v.busy = true; v.error = ''; visionRedraw();
+  try {
+    const r = await api('/api/ai/vision', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ images: v.images, hint: v.hint }) });
+    v.busy = false;
+    if (!r.ok) { v.error = r.error || '识别失败'; }
+    else {
+      v.result = r.result;
+      v.rows = visionNormalize(r.result);
+      if (!v.rows.length) v.error = '没有识别到可用的记录，换一张更清楚的照片试试。';
+    }
+  } catch (e) {
+    v.busy = false;
+    v.error = e.name === 'AbortError' ? '识别超时，请重试' : ('请求失败：' + e.message);
+  }
+  visionRedraw();
+}
+
+function visionConfirm() {
+  const v = visionState();
+  if (!v.rows.length) return;
+  const made = [], problems = [];
+  v.rows.forEach((row, i) => {
+    const date = (($('#vDate' + i) || {}).value || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { problems.push('第 ' + (i + 1) + ' 条缺日期'); return; }
+    if (date > todayStr()) { problems.push('第 ' + (i + 1) + ' 条日期晚于今天'); return; }
+    const foods = [];
+    row.foods.forEach((f, j) => {
+      const el = $('#vFood' + i + '_' + j);
+      if (!el) return;
+      if (f.id) { if (el.checked) foods.push(f.id); }
+      else if (el.value) foods.push(el.value);
+    });
+    const uniq = [...new Set(foods)];
+    if (!uniq.length) { problems.push('第 ' + (i + 1) + ' 条没有食材'); return; }
+    made.push({
+      date,
+      meal: (($('#vMeal' + i) || {}).value) || row.meal,
+      reaction: (($('#vRea' + i) || {}).value) || row.reaction,
+      amount: (($('#vAmt' + i) || {}).value || '').slice(0, 40),
+      note: (($('#vNote' + i) || {}).value || '').slice(0, 200),
+      foods: uniq
+    });
+  });
+  if (!made.length) { toast(problems[0] || '没有可写入的记录'); return; }
+  let stamp = Date.now();
+  made.forEach(m => {
+    STATE.meals = (STATE.meals || []).concat([{ id: stamp++, date: m.date, meal: m.meal, foods: m.foods, amount: m.amount, reaction: m.reaction, note: m.note, ts: new Date().toISOString() }]);
+    if (ALLERGIC.has(m.reaction)) m.foods.forEach(fid => { const tr = (STATE.trials || []).find(x => x.foodId === fid && x.status === 'active'); if (tr) tr.status = 'suspect'; });
+  });
+  normalizeTrials(); saveState();
+  UI.vision = null;
+  closeModal(); render();
+  toast('已写入 ' + made.length + ' 条记录' + (problems.length ? '，' + problems.length + ' 条未写入' : ''));
+}
+
+function openVision() {
+  UI.vision = { images: [], hint: '', busy: false, error: '', result: null, rows: [] };
+  openModal(renderVisionModal());
+}
+
 /* ---------- 事件 ---------- */
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-action],[data-tab],[data-meal],[data-r],[data-foodpick],[data-kbsub],[data-kbmonth],[data-mapfilter]');
@@ -1448,6 +1650,12 @@ document.addEventListener('click', async e => {
   if (a === 'toggle-food-options') { UI.expandedFoods = !UI.expandedFoods; renderFoodChips(); return; }
   if (a === 'show-day-entries') { $('#dayEntries').focus(); $('#dayEntries').scrollIntoView({ block: 'start' }); return; }
   if (a === 'reshuffle') { UI.seed++; render(); return; }
+  if (a === 'open-vision') { openVision(); return; }
+  if (a === 'vision-run') { visionRun(); return; }
+  if (a === 'vision-confirm') { visionConfirm(); return; }
+  if (a === 'vision-close') { UI.vision = null; closeModal(); return; }
+  if (a === 'vision-back') { const v = visionState(); v.result = null; v.rows = []; v.error = ''; visionRedraw(); return; }
+  if (a === 'vision-clear-imgs') { visionState().images = []; visionRedraw(); return; }
   if (a === 'plan-reroll-all') {
     STATE.planAdjust = STATE.planAdjust || { seeds: {}, skip: {}, week: 0 };
     STATE.planAdjust.week = (STATE.planAdjust.week || 0) + 1;
@@ -1685,7 +1893,7 @@ document.addEventListener('click', async e => {
     if (!confirm('清除服务器保存的 API Key？')) return;
     await api('/api/ai/config', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: '__CLEAR__' }) });
     const g = await api('/api/ai/config');
-    AI = { configured: !!g.configured, model: g.model || '', baseUrl: g.baseUrl || '', apiKeyMasked: g.apiKeyMasked || '', requireModel: !!g.requireModel };
+    AI = { configured: !!g.configured, model: g.model || '', visionModel: g.visionModel || '', baseUrl: g.baseUrl || '', apiKeyMasked: g.apiKeyMasked || '', requireModel: !!g.requireModel };
     toast('密钥已清除'); render(); return;
   }
   if (a === 'save-ai' || a === 'test-ai') {
@@ -1696,10 +1904,10 @@ document.addEventListener('click', async e => {
     if (baseVal && !baseEl.reportValidity()) return;
     if (!baseVal && (keyVal || hasSavedKey)) { toast('请先填写 Base URL（到 /v1 为止）'); if (baseEl) baseEl.focus(); return; }
     if (baseVal && !keyVal && !hasSavedKey) { toast('请填写 API Key'); if (keyEl) keyEl.focus(); return; }
-    const cfg = { baseUrl: baseVal, apiKey: keyVal.indexOf('•') === 0 ? '' : keyVal, model: (($('#aiModel') || {}).value || 'gpt-4o-mini'), requireModel: !!($('#aiRequire') && $('#aiRequire').checked) };
+    const cfg = { baseUrl: baseVal, apiKey: keyVal.indexOf('•') === 0 ? '' : keyVal, model: (($('#aiModel') || {}).value || 'gpt-4o-mini'), visionModel: (($('#aiVisionModel') || {}).value || ''), requireModel: !!($('#aiRequire') && $('#aiRequire').checked) };
     await api('/api/ai/config', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) });
     const g = await api('/api/ai/config');
-    AI = { configured: !!g.configured, model: g.model || cfg.model, baseUrl: g.baseUrl, apiKeyMasked: g.apiKeyMasked || '', requireModel: !!g.requireModel };
+    AI = { configured: !!g.configured, model: g.model || cfg.model, visionModel: g.visionModel || '', baseUrl: g.baseUrl, apiKeyMasked: g.apiKeyMasked || '', requireModel: !!g.requireModel };
     if (a === 'save-ai') { toast(AI.configured ? 'AI 配置已保存并生效' : (AI.requireModel ? '已保存：强制依赖模型已开启，未配置时问一问不回答' : '已保存，但配置不全仍为离线模式')); render(); return; }
     toast('测试中…');
     const ctrl = new AbortController();
@@ -1761,6 +1969,11 @@ document.addEventListener('change', e => {
   saveState();
 });
 $('#modalX').addEventListener('click', closeModal);
+document.addEventListener('change', e => {
+  if (e.target && e.target.matches && e.target.matches('input[data-vision-files]')) {
+    visionFiles(e.target.files).catch(() => {});
+  }
+});
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 $('#modal').addEventListener('cancel', e => { e.preventDefault(); closeModal(); });
 function restoreTab() {
@@ -1777,7 +1990,7 @@ window.addEventListener('hashchange', restoreTab);
     KB = Object.assign(KB, k.kb || {});
     STATE = Object.assign({ baby: { name: '', birth: '' }, blacklist: [], whitelist: [], meals: [], trials: [], chat: [] }, s.state || {});
     UI.chat = (STATE.chat || []).reduce((a, c) => a.concat([{ role: 'me', text: c.q }, { role: 'ai', text: c.a || '（该条回答未完成：曾被刷新/中断，可重新提问）', srcs: (c.srcs || []).map(t => ({ title: t })) }]), []);
-    AI = { configured: !!c.configured, model: c.model || '', baseUrl: c.baseUrl || '', apiKeyMasked: c.apiKeyMasked || '', requireModel: !!c.requireModel };
+    AI = { configured: !!c.configured, model: c.model || '', visionModel: c.visionModel || '', baseUrl: c.baseUrl || '', apiKeyMasked: c.apiKeyMasked || '', requireModel: !!c.requireModel };
     if (!k.ok || !s.ok || !c.ok || !Array.isArray(k.kb?.foods)) throw new Error('数据暂时不可用');
   } catch (e) {
     $('#view').setAttribute('aria-busy', 'false');
