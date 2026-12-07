@@ -191,3 +191,49 @@
   .plate-studio #selectedFoods .plated-art { animation: set-on-plate .22s ease-out both; }
   @keyframes set-on-plate { from { opacity: .45; transform: translateY(-4px) scale(.93); } to { opacity: 1; transform: none; } }
 }
+
+/* 拍照记账（AI 视觉识别） */
+.photo-ledger {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 5px 11px;
+  border-radius: 999px; border: 1px dashed #b9c3ac; background: #f2f4e9; color: #3f5a40; font-size: 13px;
+}
+.photo-ledger .ic { width: 15px; height: 15px; }
+.photo-ledger:hover { background: #e9eede; }
+
+.vision-pick {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  padding: 22px 14px; margin: 10px 0 14px; border: 1.5px dashed #c3cbaf; border-radius: 16px;
+  background: #fbfbf3; color: #415a41; text-align: center; cursor: pointer; position: relative;
+}
+.vision-pick input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.vision-pick span { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.vision-pick .ic { width: 18px; height: 18px; }
+.vision-pick small { color: var(--sub); }
+
+.vision-thumbs { display: grid; grid-template-columns: repeat(auto-fill,minmax(96px,1fr)); gap: 8px; margin: 4px 0 12px; }
+.vision-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); }
+
+.vision-wait {
+  height: 6px; border-radius: 99px; margin: 14px 0 4px;
+  background: linear-gradient(90deg,#e6e9db 0%,#b9c9a8 40%,#e6e9db 80%);
+  background-size: 200% 100%; animation: vwait 1.1s linear infinite;
+}
+@keyframes vwait { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion:reduce) { .vision-wait { animation: none; } }
+
+.vlist { display: grid; gap: 12px; margin: 8px 0 14px; }
+.vrow { border: 1px solid var(--line); border-radius: 16px; padding: 12px 13px; background: #fffdf7; }
+.vrow-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 14px; }
+.vrow-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.vrow .field { margin: 0 0 9px; }
+.vfoods { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.vfoods .ck { min-height: 40px; }
+.vunknown { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vunknown select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+@media (max-width:420px) { .vrow-grid { grid-template-columns: 1fr; } }
+/* 预览里的食材勾选框不能被 .field input 撑成大方块 */
+.vfoods .ck input[type="checkbox"] {
+  width: 17px; height: 17px; min-height: 0; padding: 0; border: 0;
+  background: none; border-radius: 0; flex: none;
+}
+.vunknown select { width: auto; max-width: 100%; min-height: 36px; padding: 4px 8px; }
