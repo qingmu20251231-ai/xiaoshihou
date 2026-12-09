@@ -1392,7 +1392,6 @@ function visionNormalize(result) {
     const rawDate = String(e.date || '').trim();
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate) && rawDate <= today;
     const date = validDate ? rawDate : today;
-    const meal = MEALS.some(m => m.k === e.meal) ? e.meal : 'manual';
     const reaction = VISION_REACTIONS.some(r => r.k === e.reaction) ? e.reaction : 'unrecorded';
     const seenFood = new Set();
     const foods = (Array.isArray(e.foods) ? e.foods : []).slice(0, 12).map(f => {
@@ -1406,6 +1405,11 @@ function visionNormalize(result) {
       seenFood.add(key);
       return true;
     });
+    // 只喝奶的记录不占午餐/晚餐
+    const onlyMilk = foods.length > 0 && foods.every(f => f.id === 'milk' || (!f.id && /奶/.test(f.raw)));
+    let meal = MEALS.some(m => m.k === e.meal) ? e.meal : 'manual';
+    let milkMoved = false;
+    if (onlyMilk && (meal === 'lunch' || meal === 'dinner')) { meal = 'snack'; milkMoved = true; }
     // 日期兜底：模型没给或给了无效/未来日期时，一律落在上传当天，绝不丢记录
     const reasons = (Array.isArray(e.review_reasons) ? e.review_reasons : []).slice(0, 4).map(String);
     if (!validDate) {
@@ -1415,12 +1419,13 @@ function visionNormalize(result) {
     } else if (e.date_source === 'inferred') {
       reasons.push('日期由部分信息推算，请核对');
     }
+    if (milkMoved) reasons.push('只喝奶，餐次已记为加餐，不占午餐/晚餐');
     return {
       date, meal, reaction,
       amount: String(e.amount || '').slice(0, 40),
       note: String(e.note || '').slice(0, 200),
       foods,
-      needs_review: !!e.needs_review || !validDate || e.date_source === 'missing' || e.date_source === 'inferred',
+      needs_review: !!e.needs_review || !validDate || e.date_source === 'missing' || e.date_source === 'inferred' || milkMoved,
       review_reasons: reasons.slice(0, 4)
     };
   }).sort((a, b) => a.date.localeCompare(b.date) ||
