@@ -410,6 +410,39 @@
       }
     },
     {
+      "id": "milk",
+      "name_cn": "奶",
+      "name_en": "Milk (breast milk or formula)",
+      "category": "dairy",
+      "nutrients": {},
+      "introduction": {
+        "earliest_month": {
+          "value": 0,
+          "status": "ready",
+          "citations": [
+            "cn-dg-2022-guide"
+          ]
+        }
+      },
+      "safety": {
+        "choking_shape": {
+          "value": null,
+          "status": "ready",
+          "citations": [
+            "us-choking-aap-cdc"
+          ]
+        }
+      },
+      "cn7_class": {
+        "value": "奶类及奶制品",
+        "status": "ready",
+        "citations": [
+          "nhc-feeding-assessment-2024",
+          "ws-t-678-2020"
+        ]
+      }
+    },
+    {
       "id": "cow_milk",
       "name_cn": "牛奶",
       "name_en": "Cow's milk",
@@ -430,7 +463,7 @@
         }
       },
       "cn7_class": {
-        "value": "其他浅色蔬果",
+        "value": "奶类及奶制品",
         "status": "ready",
         "citations": [
           "nhc-feeding-assessment-2024",
