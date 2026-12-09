@@ -545,29 +545,44 @@ async function handleAIVision(req, res) {
   const userText = '请识别这些照片。' + (hint ? '\n用户补充：' + hint : '');
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 120000);
+  const url = cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions';
+  const reqBody = {
+    model: cfg.visionModel, temperature: 0, max_tokens: 4000, stream: false,
+    messages: [
+      { role: 'system', content: visionSystemPrompt(V, st.baby || {}) },
+      { role: 'user', content: [{ type: 'text', text: userText }].concat(images.map(u => ({ type: 'image_url', image_url: { url: u } }))) }
+    ]
+  };
+  const callVision = extra => fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
+    body: JSON.stringify(Object.assign({}, reqBody, extra)),
+    signal: ctrl.signal
+  });
   try {
-    const r = await fetch(cfg.baseUrl.replace(/\/+$/, '') + '/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.apiKey },
-      body: JSON.stringify({
-        model: cfg.visionModel, temperature: 0, max_tokens: 2000, stream: false,
-        messages: [
-          { role: 'system', content: visionSystemPrompt(V, st.baby || {}) },
-          { role: 'user', content: [{ type: 'text', text: userText }].concat(images.map(u => ({ type: 'image_url', image_url: { url: u } }))) }
-        ]
-      }),
-      signal: ctrl.signal
-    });
+    // 推理模型会把输出额度全用在思考上、正文返回空；先请求关闭思考，若服务端不认这个参数再退回原请求
+    let r = await callVision({ enable_thinking: false, thinking: { type: 'disabled' } });
+    if (r.status === 400 || r.status === 422) r = await callVision({});
     clearTimeout(timer);
     const txt = await r.text();
     if (!r.ok) return json(res, 200, { ok: false, error: '上游 ' + r.status, detail: txt.slice(0, 300) });
     let data;
-    try { data = JSON.parse(txt); } catch (e) { return json(res, 200, { ok: false, error: '上游返回无法解析' }); }
-    const msg = data && data.choices && data.choices[0] && data.choices[0].message;
-    const content = msg && msg.content;
+    try { data = JSON.parse(txt); } catch (e) { return json(res, 200, { ok: false, error: '上游返回无法解析', detail: txt.slice(0, 300) }); }
+    const choice = (data.choices && data.choices[0]) || {};
+    const msg = choice.message || {};
+    const content = msg.content;
     const out = String(Array.isArray(content) ? content.map(c => (c && c.text) || '').join('') : (content || ''));
     const parsed = parseVisionJSON(out);
-    if (!parsed) return json(res, 200, { ok: false, error: '模型没有返回可解析的 JSON', raw: out.slice(0, 400) });
+    if (!parsed) {
+      const truncated = choice.finish_reason === 'length';
+      const onlyThinking = !out.trim() && !!msg.reasoning_content;
+      const hint = onlyThinking
+        ? '这个模型是推理模型，把输出额度都用在了思考上，没有返回正文。请换一个非推理的视觉模型（如 gpt-4o、qwen-vl-plus），或稍后重试。'
+        : truncated
+          ? '模型输出被截断，没有形成完整结果。请减少照片数量或换一张更简单的照片。'
+          : '模型没有返回可解析的 JSON。';
+      return json(res, 200, { ok: false, error: hint, finish: choice.finish_reason || '', raw: out.slice(0, 300) });
+    }
     return json(res, 200, { ok: true, result: parsed, model: cfg.visionModel });
   } catch (e) {
     clearTimeout(timer);
