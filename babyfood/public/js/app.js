@@ -1394,11 +1394,18 @@ function visionNormalize(result) {
     const date = validDate ? rawDate : today;
     const meal = MEALS.some(m => m.k === e.meal) ? e.meal : 'manual';
     const reaction = VISION_REACTIONS.some(r => r.k === e.reaction) ? e.reaction : 'unrecorded';
+    const seenFood = new Set();
     const foods = (Array.isArray(e.foods) ? e.foods : []).slice(0, 12).map(f => {
       const raw = String((f && f.raw) || '').slice(0, 40);
       const id = f && ids.has(f.id) ? f.id : '';
       return { raw, id, confidence: Number(f && f.confidence) || 0 };
-    }).filter(f => f.raw || f.id);
+    }).filter(f => {
+      if (!f.raw && !f.id) return false;
+      const key = f.id || ('raw:' + f.raw.replace(/\s+/g, ''));
+      if (seenFood.has(key)) return false;
+      seenFood.add(key);
+      return true;
+    });
     // 日期兜底：模型没给或给了无效/未来日期时，一律落在上传当天，绝不丢记录
     const reasons = (Array.isArray(e.review_reasons) ? e.review_reasons : []).slice(0, 4).map(String);
     if (!validDate) {
