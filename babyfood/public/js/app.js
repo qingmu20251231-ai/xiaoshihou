@@ -1455,7 +1455,7 @@ function visionRowHtml(row, i) {
       '<div class="field"><label for="vRea' + i + '">反应</label><select id="vRea' + i + '">' +
         VISION_REACTIONS.map(r => '<option value="' + r.k + '"' + (r.k === row.reaction ? ' selected' : '') + '>' + r.t + '</option>').join('') + '</select></div>' +
     '</div>' +
-    '<div class="field"><label>食材</label><div class="vfoods">' + (foods || '<span class="sub">没有识别到食材</span>') + '</div></div>' +
+    '<div class="field vrow-foods"><label>食材</label><div class="vfoods">' + (foods || '<span class="sub">没有识别到食材</span>') + '</div></div>' +
     '<div class="field"><label for="vNote' + i + '">备注 <small>选填</small></label><input id="vNote' + i + '" value="' + esc(row.note) + '"></div>' +
     '</article>';
 }
@@ -1483,7 +1483,7 @@ function renderVisionModal() {
   const unread = (v.result.unreadable || []).filter(Boolean);
   h += '<p class="sub">识别到 <b>' + v.rows.length + '</b> 条，核对无误后再写入。低置信度已标「?」。</p>';
   if (q.length) h += '<p class="warnbox">' + q.map(esc).join('<br>') + '</p>';
-  if (unread.length) h += '<p class="sub">看不清的内容：' + unread.map(esc).join('；') + '</p>';
+  if (unread.length) h += '<p class="sub">看不清 ' + unread.length + ' 处：' + unread.slice(0, 2).map(esc).join('；') + (unread.length > 2 ? ' 等' : '') + '</p>';
   h += '<div class="vlist">' + v.rows.map(visionRowHtml).join('') + '</div>' +
     '<div class="btnrow"><button class="btn" data-action="vision-confirm">确认写入 ' + v.rows.length + ' 条</button><button class="btn ghost" data-action="vision-back">重新识别</button></div>';
   return h;
