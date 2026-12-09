@@ -230,8 +230,14 @@
 .vfoods .ck { min-height: 40px; }
 .vunknown { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .vunknown select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-/* 手机上一律单列：iOS Safari 的日期框有最小宽度，双列会和下拉重叠 */
-.vrow-grid > .field { min-width: 0; }
+/* 预览字段：标签在左、控件在右的紧凑行，比上下堆叠更整齐 */
+.vrow-grid { row-gap: 8px; margin-bottom: 10px; }
+.vrow-grid > .field {
+  min-width: 0; margin: 0; display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr); align-items: center; column-gap: 10px;
+}
+.vrow-grid .field > label { margin: 0; white-space: nowrap; font-size: 13px; color: var(--sub); }
+.vrow-grid .field > label small { display: none; }
 .vrow .field input, .vrow .field select { width: 100%; min-width: 0; box-sizing: border-box; }
 @media (max-width:560px) { .vrow-grid { grid-template-columns: 1fr; } }
 /* 预览里的食材勾选框不能被 .field input 撑成大方块 */
@@ -240,3 +246,8 @@
   background: none; border-radius: 0; flex: none;
 }
 .vunknown select { width: auto; max-width: 100%; min-height: 36px; padding: 4px 8px; }
+
+/* 元信息与食材之间加一条细分割线，层次更清楚 */
+.vrow-foods { margin-top: 2px; padding-top: 11px; border-top: 1px dashed var(--line); }
+.vrow-foods > label { margin-bottom: 8px; }
+.vrow .vrow-grid:last-of-type { margin-bottom: 12px; }
