@@ -230,7 +230,10 @@
 .vfoods .ck { min-height: 40px; }
 .vunknown { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .vunknown select { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
-@media (max-width:420px) { .vrow-grid { grid-template-columns: 1fr; } }
+/* 手机上一律单列：iOS Safari 的日期框有最小宽度，双列会和下拉重叠 */
+.vrow-grid > .field { min-width: 0; }
+.vrow .field input, .vrow .field select { width: 100%; min-width: 0; box-sizing: border-box; }
+@media (max-width:560px) { .vrow-grid { grid-template-columns: 1fr; } }
 /* 预览里的食材勾选框不能被 .field input 撑成大方块 */
 .vfoods .ck input[type="checkbox"] {
   width: 17px; height: 17px; min-height: 0; padding: 0; border: 0;
